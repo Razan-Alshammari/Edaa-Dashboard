@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>إضاء | تحليلات تيك توك</title>
-<meta name="theme-color" content="#070f1f">
+<title>إضاء | لوحة الأداء</title>
+<meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,177 +13,161 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: هادئ وفاخر مثل هوية إضاء — لوحة محلل بيانات شخصية على الجوال
-   IDEA: تطبيق جوال بشريط تبويب سفلي؛ كل صفحة تجاوب سؤال: وين أنا؟ ليش؟ وش أسوي؟
-   PICTURE: أرقام ذهبية كبيرة، تشخيص نزول المشاهدات أول الصفحة، رسوم بخط ذهبي رفيع
-   COLOUR+TYPE: كحلي الشعار #070f1f، ذهبي #d4af6a، عاجي #f2ede2؛ IBM Plex Sans Arabic + Playfair للأرقام
-   LAYOUT: هيدر بالشعار وزر التحديث، الفلاتر تحته، المحتوى بعرض 1100، شريط سفلي ثابت */
-:root{color-scheme:dark;--bg:#070f1f;--bg2:#0a152b;--card:#0e1b35;--card2:#112142;--line:rgba(212,175,106,.13);--line2:rgba(255,255,255,.06);
---ink:#f2ede2;--mut:#9aa6bf;--dim:#66728c;--gold:#d4af6a;--gold2:#f0d9a0;--blue:#7ea6ff;--green:#4fc48f;--red:#f07878;--r:18px}
+/* VOICE: لوحة أداء شخصية لرزان — هادئة، مسطحة، مقروءة من أول نظرة
+   IDEA: تقرير أسبوعي مطبوع: أرقام ثابتة فوق، ثم «هالأسبوع مقابل اللي قبله»، ثم الشهر
+   PICTURE: الأرقام الكبيرة والمقارنة بالأعمدة؛ بدون تدرجات ولا زحمة
+   COLOUR+TYPE: رمادي فحمي محايد، ذهبي الشعار للتمييز فقط، أخضر/أحمر للتغير؛ IBM Plex Sans Arabic بأرقام جدولية
+   LAYOUT: هيدر بالشعار وفلتر السنة، أقسام قابلة للطي، شريط سفلي بأربع صفحات */
+:root{color-scheme:dark;--bg:#0f1115;--s1:#171a20;--s2:#1e222a;--line:#2a2f39;--ink:#eceef2;--mut:#a0a7b4;--dim:#6e7686;
+--gold:#cfa85f;--gold2:#e6c98d;--last:#5a6476;--up:#3ecf8e;--down:#f2685b;--r:16px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-body{background:radial-gradient(1200px 500px at 85% -10%,#132650 0,transparent 60%),var(--bg);min-height:100vh}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--gold2)}
-.num{font-family:"Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;direction:ltr;unicode-bidi:isolate}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 /* header */
-.hdr{padding:calc(env(safe-area-inset-top) + 14px) 0 8px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line2)}
-.hrow{display:flex;align-items:center;gap:12px}
-.hlogo{width:54px;height:54px;border-radius:16px;border:1px solid var(--line);object-fit:cover;flex:none}
-.htt h1{margin:0;font-size:22px;line-height:1.2;color:var(--gold2);font-weight:700}
-.htt small{color:var(--mut);font-size:12.5px}
-.hbtns{margin-inline-start:auto;display:flex;gap:8px}
-.ib{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:44px;padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px}
-.ib:active{transform:scale(.97)}.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
-.ib.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:14px;padding:8px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
-.chip.on{background:linear-gradient(160deg,#e3c27f,#b98f45);color:#1b1407;border-color:transparent;font-weight:600}
-.scope{color:var(--dim);font-size:12.5px;margin:4px 2px 0}
-main{padding:8px 0 calc(96px + env(safe-area-inset-bottom))}
-/* tab bar */
-.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(7,15,31,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-.tab{background:none;border:0;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;cursor:pointer;font-size:13px;min-height:62px}
-.tab svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.6}
-.tab.on{color:var(--gold)}.tab.on span{font-weight:600}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 0 10px}
+.hrow{display:flex;align-items:center;gap:10px}
+.hlogo{width:44px;height:44px;border-radius:12px;flex:none;object-fit:cover}
+.htt{line-height:1.25}.htt b{font-size:17px;display:block}.htt small{color:var(--dim);font-size:12px}
+.hact{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+select.sel{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-height:40px;color:var(--ink);font-size:14px}
+.ib{background:var(--s1);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}.ib.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+main{padding:14px 0 calc(92px + env(safe-area-inset-bottom))}
+/* tabs */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(15,17,21,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{background:none;border:0;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 7px;cursor:pointer;font-size:12.5px;min-height:60px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}.tab.on{color:var(--gold)}.tab.on span{font-weight:600}
 /* blocks */
-.sec{margin:26px 2px 12px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--ink)}
-.sec::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--gold)}
-.sub{color:var(--mut);font-size:13.5px;margin:-6px 2px 12px}
-.grid{display:grid;gap:12px}
-.k2{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--r);padding:16px}
-.card h3{margin:0 0 2px;font-size:16px;font-weight:600}
-.hint{color:var(--dim);font-size:12.5px;margin:0 0 10px}
-.kpi{border-radius:var(--r);padding:14px 14px 12px;border:1px solid var(--line2);position:relative;overflow:hidden;min-height:128px;display:flex;flex-direction:column}
-.kpi .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;opacity:.9}
-.kpi .v{font-size:clamp(28px,6vw,38px);line-height:1.1;margin-top:auto;padding-top:8px;text-align:right}
-.kpi .l{color:var(--ink);opacity:.85;font-size:14px;margin-top:2px}
-.kpi .d{font-size:12px;color:var(--mut);margin-top:2px}
-.t-gold{background:linear-gradient(160deg,#2e2a1d,#121a2c 70%);color:var(--gold)}.t-gold .v{color:var(--gold2)}
-.t-blue{background:linear-gradient(160deg,#1b2b4f,#101a30 70%);color:#9fbcff}.t-blue .v{color:#c9d8ff}
-.t-teal{background:linear-gradient(160deg,#16352f,#0f1b2e 70%);color:#7fd8b5}.t-teal .v{color:#b8efd7}
-.t-rose{background:linear-gradient(160deg,#3a2028,#121a2c 70%);color:#f2a3a3}.t-rose .v{color:#ffd2d2}
-.t-violet{background:linear-gradient(160deg,#272448,#111a30 70%);color:#b9a8ff}.t-violet .v{color:#ddd5ff}
-.up{color:var(--green)!important}.dn{color:var(--red)!important}
-.alert{border-radius:var(--r);padding:16px;border:1px solid rgba(240,120,120,.35);background:linear-gradient(160deg,#3a1c22,#131b30 80%)}
-.alert.ok{border-color:rgba(79,196,143,.35);background:linear-gradient(160deg,#143429,#111b30 80%)}
-.alert h3{margin:0 0 6px;font-size:17px}
-.alert .big{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
-.alert .big div{display:flex;flex-direction:column}.alert .big b{font-size:28px}.alert .big span{font-size:12.5px;color:var(--mut)}
-ul.list{margin:0;padding-inline-start:20px}ul.list li{margin:6px 0}
-.why li::marker{color:var(--gold)}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.seg button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:11px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:13.5px}
-.seg button.on{background:rgba(212,175,106,.16);color:var(--gold2);border-color:rgba(212,175,106,.5)}
-select.gsel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:42px;color:var(--ink)}
-.fig{position:relative;height:230px;direction:ltr}.fig.s{height:180px}.fig.t{height:280px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.ax{fill:var(--dim);font-size:11px;font-family:"IBM Plex Sans Arabic",sans-serif}
-.gl{stroke:rgba(255,255,255,.06)}
-.tip{position:fixed;z-index:60;pointer-events:none;background:#0b1630;border:1px solid rgba(212,175,106,.35);border-radius:12px;padding:8px 11px;font-size:12.5px;box-shadow:0 12px 30px #000a;opacity:0;transition:opacity .1s;max-width:250px;direction:rtl}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:2px 0 6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
-.rows{display:flex;flex-direction:column;gap:10px}
-.row .t2{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.row .t2 span:last-child{color:var(--mut)}
-.bar{height:8px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#b98f45,#e8c98a)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{color:var(--mut);font-weight:500;text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
-td.n,th.n{text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tw{overflow:auto;border-radius:12px}
-.cmp td:first-child{color:var(--mut)}
-.chg{font-size:12px;margin-inline-start:4px}
-.heat{display:grid;gap:4px;font-size:11.5px}
-.heat div{border-radius:7px;min-height:34px;display:flex;align-items:center;justify-content:center;direction:ltr}
-.heat .h{color:var(--mut);direction:rtl;background:none;font-size:11.5px;text-align:center;line-height:1.2}
-.vrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);cursor:pointer}
-.vrow:last-child{border-bottom:0}
-.th{width:54px;height:72px;border-radius:10px;flex:none;position:relative;overflow:hidden;background:linear-gradient(160deg,#2a3a63,#0b1430);display:flex;align-items:flex-end;padding:4px;font-size:9px;color:#fff}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{margin:0;font-size:17px;font-weight:600}.ph .sub{color:var(--dim);font-size:12.5px}
+.welcome{background:var(--s1);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.welcome h1{margin:0 0 4px;font-size:20px;font-weight:600}.welcome p{margin:0;color:#d4d8df;font-size:14.5px}
+.welcome small{display:block;color:var(--dim);font-size:12px;margin-top:8px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden}
+.totals div{background:var(--s1);padding:14px 12px}
+.totals b{display:block;font-size:clamp(22px,5.5vw,30px);font-weight:600;line-height:1.15}
+.totals span{color:var(--mut);font-size:13px}
+.totals em{display:block;font-style:normal;color:var(--dim);font-size:11px;margin-top:2px}
+@media(min-width:820px){.totals{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:820px){.minis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mini{background:var(--s2);border-radius:12px;padding:11px 12px}
+.mini span{color:var(--mut);font-size:12.5px;display:block}
+.mini b{font-size:21px;font-weight:600;display:block;line-height:1.3}
+.mini i{font-style:normal;font-size:11.5px;color:var(--dim)}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+.cmp{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.cr .t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:5px}
+.cr .t b{font-weight:600}
+.bars2{display:flex;flex-direction:column;gap:4px}
+.b2{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.b2 .tr{flex:1;height:10px;background:var(--s2);border-radius:6px;overflow:hidden}.b2 .tr i{display:block;height:100%;border-radius:6px}
+.b2 .v{width:58px;text-align:left;direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink)}
+.b2 .lb{width:68px;flex:none}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin:2px 0 8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.fig{position:relative;height:210px;direction:ltr}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ax{fill:var(--dim);font-size:11px;font-family:"IBM Plex Sans Arabic",sans-serif}.gl{stroke:#232832}
+.tip{position:fixed;z-index:60;pointer-events:none;background:#20242c;border:1px solid #3a404c;border-radius:10px;padding:7px 10px;font-size:12.5px;box-shadow:0 10px 26px #0009;opacity:0;transition:opacity .1s;max-width:240px;direction:rtl}
+.vids{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.vc{display:flex;gap:12px;background:var(--s2);border-radius:12px;padding:10px;text-decoration:none;color:inherit;align-items:center}
+.vc .tag{font-size:11.5px;font-weight:600;border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.tag.best{background:rgba(62,207,142,.14);color:var(--up)}.tag.worst{background:rgba(242,104,91,.14);color:var(--down)}
+.th{width:58px;height:78px;border-radius:9px;flex:none;position:relative;overflow:hidden;background:#2a2f39}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.th .du{position:absolute;top:3px;left:3px;background:#000a;border-radius:4px;padding:0 4px;font-size:9.5px;direction:ltr;z-index:1}
-.th.big{width:92px;height:122px}
-.vt{flex:1;display:flex;flex-direction:column;gap:3px}
-.vt b{font-weight:600;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vt small{color:var(--mut);font-size:12px}
-.pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:1px 9px;font-size:11.5px;border:1px solid var(--line);color:var(--mut)}
-.pill.g{color:#8fe3bd;border-color:rgba(79,196,143,.4)}.pill.r{color:#ffb0b0;border-color:rgba(240,120,120,.4)}.pill.y{color:var(--gold2);border-color:rgba(212,175,106,.45)}
-.reasons{font-size:12.5px;color:var(--mut);margin:4px 0 0;padding-inline-start:16px}
-.vnum{display:flex;flex-direction:column;align-items:flex-end;flex:none}.vnum b{font-size:19px;color:var(--gold2)}.vnum span{font-size:11px;color:var(--dim)}
-.empty{color:var(--dim);text-align:center;padding:24px 10px;font-size:13.5px}
-.search{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;width:100%;font-size:16px}
-.modal{position:fixed;inset:0;background:#030812e0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 10px 30px;overflow:auto}
-.modal.on{display:flex}
-.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:22px;width:min(920px,100%);padding:18px}
-.mh{display:flex;gap:14px;align-items:flex-start}
-.mh h2{margin:0 0 6px;font-size:18px;line-height:1.4}
-.x{margin-inline-start:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;cursor:pointer;flex:none;font-size:20px}
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:14px 0}
-.mini div{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:8px 10px}.mini span{display:block;color:var(--mut);font-size:11.5px}.mini b{font-size:17px}
-.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;text-shadow:0 1px 4px #000;z-index:1}
+.vt{flex:1;min-width:0}.vt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:500;line-height:1.45}
+.vt .st{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-top:4px}
+.empty{color:var(--dim);text-align:center;padding:18px 8px;font-size:13.5px}
+.note{color:var(--dim);font-size:12px;margin:8px 0 0}
+details.fold{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+details.fold>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:16px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:9px;height:9px;border-left:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details.fold[open]>summary::after{transform:rotate(135deg)}
+details.fold>summary small{color:var(--dim);font-weight:400;font-size:12.5px;margin-inline-start:auto}
+details.fold>.in{padding:0 16px 16px}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-bottom:12px}
+.crit div{background:var(--s2);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--mut)}.crit b{color:var(--ink);display:block;font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:10px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--s2);color:var(--ink);border-color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:last-child{border-bottom:0}
+.row .th{width:42px;height:56px}
+.badge{font-size:11.5px;border-radius:8px;padding:1px 8px;white-space:nowrap;flex:none}
+.bz-star{background:rgba(207,168,95,.16);color:var(--gold2)}.bz-ok{background:rgba(62,207,142,.14);color:var(--up)}.bz-mid{background:#262b34;color:var(--mut)}.bz-low{background:rgba(242,104,91,.14);color:var(--down)}.bz-new{background:rgba(90,140,255,.15);color:#9dbbff}
+.rv{flex:none;text-align:left;font-size:12px;color:var(--mut);direction:ltr}.rv b{display:block;color:var(--ink);font-size:14px}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;direction:ltr}
+.hours div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--dim)}
+.hours .bar{width:100%;height:80px;background:var(--s2);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}.hours .bar i{display:block;width:100%;background:var(--last);border-radius:5px}
+.hours .bar i.top{background:var(--gold)}
+/* forms */
+.inp,textarea.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px}
+textarea.inp{min-height:80px;resize:vertical}
+.btn{background:var(--gold);color:#16120a;border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--s2);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:13px}
+.btn:focus-visible,.tab:focus-visible,.ib:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.idea{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.idea:last-child{border:0}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;flex:none;display:grid;place-items:center;color:transparent;font-size:15px}
+.ck.on{background:var(--up);border-color:var(--up);color:#0b1a12}
+.idea p{margin:0;font-size:14.5px}.idea small{color:var(--dim);font-size:12px}
+.idea .x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:18px;padding:0 4px;min-height:30px}
+.done p{color:var(--mut);text-decoration:line-through}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
-.form input,.form select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;min-height:44px}
-.btn{background:linear-gradient(160deg,#e3c27f,#b98f45);color:#1b1407;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.ib:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-details.acc{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--r);padding:0 16px;margin-bottom:10px}
-details.acc summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
-details.acc summary::after{content:"＋";color:var(--gold)}details.acc[open] summary::after{content:"－"}
-details.acc>div{padding:0 0 14px;color:#d6d9e3;font-size:14.5px}
-.hook{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2)}
-.hook:last-child{border:0}.hook p{margin:0;font-size:14.5px}.hook small{color:var(--dim);display:block;font-size:12px}
-.cp{flex:none;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--gold2);padding:6px 10px;min-height:38px;cursor:pointer;font-size:12.5px}
-.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line2);cursor:pointer;font-size:14.5px}
-.check input{width:20px;height:20px;accent-color:#d4af6a;flex:none;margin-top:3px}
-.idea h3{color:var(--gold2)}.idea p{margin:6px 0;font-size:14px;color:#d6d9e3}.idea .lbl{color:var(--mut);font-size:12.5px}
-.dec{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.dec button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:5px 12px;min-height:36px;cursor:pointer;color:var(--mut)}
-.dec button.on{background:rgba(212,175,106,.18);color:var(--gold2);border-color:var(--gold)}
-.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1405;padding:10px 18px;border-radius:14px;z-index:70;font-weight:600;display:none;max-width:90vw;text-align:center}
-.login{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 15%,#16295a,#060d1c 70%);display:flex;align-items:center;justify-content:center;padding:20px}
-.login form{width:min(360px,100%);background:rgba(14,27,53,.85);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:12px}
-.login img{width:110px;height:110px;border-radius:26px;margin:0 auto;display:block}
-.login h2{text-align:center;margin:4px 0 6px;font-size:21px;color:var(--gold2)}
+.camp .kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
+.prog{height:8px;background:var(--s2);border-radius:6px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--gold)}
+.st-tag{font-size:12px;border-radius:8px;padding:1px 9px}
+.modal{position:fixed;inset:0;background:#05070acc;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 30px;overflow:auto}
+.modal.on{display:flex}.mbox{background:var(--s1);border:1px solid var(--line);border-radius:18px;width:min(640px,100%);padding:18px}
+.mbox h3{margin:0 0 12px;font-size:17px}
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#111;padding:9px 16px;border-radius:12px;z-index:70;font-weight:600;display:none;max-width:90vw;text-align:center;font-size:14px}
+.soon{text-align:center;padding:60px 20px;color:var(--mut)}.soon b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.login{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.login form{width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.login img{width:96px;height:96px;border-radius:22px;margin:0 auto 4px;display:block}
+.login h2{text-align:center;margin:0 0 6px;font-size:20px}
 .login label{font-size:13px;color:var(--mut)}
-.login input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;width:100%}
-.login .err{color:var(--red);font-size:13px;min-height:18px;text-align:center}
+.login .err{color:var(--down);font-size:13px;min-height:18px;text-align:center}
 body.locked .app{display:none}
-.loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 10px;color:var(--mut)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
-@media(min-width:760px){.k2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.loading{display:flex;justify-content:center;padding:60px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">
 <div class="login" id="login"><form id="lf" autocomplete="on">
  <img alt="إضاء" src="icons/icon-512.png">
- <h2>تحليلات تيك توك</h2>
- <div><label for="lu">اسم المستخدم</label><input id="lu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
- <div><label for="lp">كلمة المرور</label><input id="lp" name="password" type="password" inputmode="numeric" autocomplete="current-password" required></div>
+ <h2>لوحة أداء إضاء</h2>
+ <label for="lu">اسم المستخدم</label><input class="inp" id="lu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+ <label for="lp">كلمة المرور</label><input class="inp" id="lp" name="password" type="password" inputmode="numeric" autocomplete="current-password" required>
  <button class="btn" type="submit">دخول</button><div class="err" id="lerr"></div></form></div>
 
 <div class="app">
- <header class="hdr"><div class="wrap">
-  <div class="hrow">
-   <img class="hlogo" src="icons/icon-192.png" alt="إضاء">
-   <div class="htt"><h1>تحليلات تيك توك</h1><small id="upd">جاري التحميل…</small></div>
-   <div class="hbtns">
-    <button class="ib" id="pullBtn" title="سحب أحدث الأرقام من تيك توك"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span>تحديث</span></button>
-    <button class="ib" id="outBtn" title="تسجيل الخروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
-   </div>
+ <header class="hdr"><div class="wrap hrow">
+  <img class="hlogo" src="icons/icon-192.png" alt="إضاء">
+  <div class="htt"><b id="ptitle">الرئيسية</b><small id="upd">جاري التحميل…</small></div>
+  <div class="hact">
+   <select class="sel" id="year" aria-label="السنة"></select>
+   <button class="ib" id="pullBtn" aria-label="سحب أحدث الأرقام"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+   <button class="ib" id="outBtn" aria-label="تسجيل الخروج"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
   </div>
-  <div class="filters" id="filters"></div>
-  <div class="scope" id="scope"></div>
  </div></header>
- <main><div class="wrap" id="page"><div class="loading"><div class="dot"></div>جاري تحميل بياناتك…</div></div></main>
+ <main><div class="wrap" id="page"><div class="loading">جاري تحميل بياناتك…</div></div></main>
  <nav class="tabbar"><div class="in" id="tabs">
-  <button class="tab" data-p="overview"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>نظرة عامة</span></button>
-  <button class="tab" data-p="videos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/></svg><span>الفيديوهات</span></button>
-  <button class="tab" data-p="trends"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg><span>الترندات والتوصيات</span></button>
+  <button class="tab" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button>
+  <button class="tab" data-p="tiktok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.2 4.3 5 4.6"/></svg><span>تيك توك</span></button>
+  <button class="tab" data-p="linkedin"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>لينكدإن</span></button>
+  <button class="tab" data-p="camps"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><span>الحملات</span></button>
  </div></nav>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -195,18 +179,10 @@ body.locked .app{display:none}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONAR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const BLOCKS=[['الفجر','12-6ص',0,6],['الصباح','6-12ص',6,12],['الظهر','12-4م',12,16],['العصر','4-7م',16,19],['المغرب','7-9م',19,21],['الليل','9-12م',21,24]];
-const G='#d4af6a',G2='#f0d9a0',BL='#7ea6ff',GR='#4fc48f',RD='#f07878';
-const LOW_DEF=500,HIGH_DEF=10000,EXP_VIEWS=1000;
-const fmt=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('en-US');
-const fk=n=>{if(n==null||isNaN(n))return'—';const a=Math.abs(n);return a>=1e6?(n/1e6).toFixed(1)+'M':a>=1e4?(n/1e3).toFixed(1)+'K':a>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-US')};
-const pc=(n,d=1)=>n==null||isNaN(n)||!isFinite(n)?'—':(n*100).toFixed(d)+'%';
-const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
-const avg=(a,f)=>a.length?sum(a,f)/a.length:NaN;
-const avgP=(a,f)=>avg(a.filter(x=>f(x)>0),f);
-const med=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const chg=(a,b)=>b?(a-b)/b:NaN;
+const WDAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const C_THIS='#cfa85f',C_LAST='#5a6476';
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -214,61 +190,49 @@ const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/
 const dowOf=s=>new Date(s+'T12:00:00').getDay();
 const dl=s=>(+s.slice(8))+' '+MONS[+s.slice(5,7)-1];
 const bd=x=>'<bdi>'+x+'</bdi>';
-const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
 const TODAY=iso(new Date());
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3400)}
+const fmt=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('en-US');
+const fk=n=>{if(n==null||isNaN(n))return'—';const a=Math.abs(n);return a>=1e6?(n/1e6).toFixed(1)+'M':a>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-US')};
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const med=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const num=v=>{if(v===''||v==null)return null;const n=+String(v).replace(/,/g,'');return isNaN(n)?null:n};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3000)}
 
 /* ================= DATA ================= */
 const API=(window.EDAA_API&&/^https:\/\/script\.google(usercontent)?\.com\//.test(window.EDAA_API))?window.EDAA_API:'';
 async function apiCall(params){const r=await fetch(API+'?'+new URLSearchParams(Object.assign({key:ls.get('edaa_k','')},params)).toString(),{cache:'no-store'});return r.json()}
-let DB=null,S={page:'overview',range:'month',gran:'auto',metric:'views',q:'',sort:'date',heat:'views'};
-try{const h=location.hash.slice(1);if(['overview','videos','trends'].includes(h))S.page=h}catch(e){}
-const num=v=>{if(v===''||v==null)return null;const n=+String(v).replace(/,/g,'');return isNaN(n)?null:n};
-const frac=v=>{const n=num(v);if(n==null)return 0;return n>1?n/100:n};
+let DB=null,S={page:'home',year:+TODAY.slice(0,4),week:null,month:null,succ:'all',succScope:'month'};
+try{const h=location.hash.slice(1);if(['home','tiktok','linkedin','camps'].includes(h))S.page=h}catch(e){}
 function prep(R){
-  const st={high:num(R.settings&&R.settings.high)||HIGH_DEF,low:LOW_DEF};
-  if(R.settings&&num(R.settings.low)&&num(R.settings.low)<=1000)st.low=num(R.settings.low);
-  const daily=(R.daily||[]).filter(r=>r.date).map(r=>({date:String(r.date).slice(0,10),followers:num(r.followers),newf:num(r.newf),views:num(r.views),likes:num(r.likes),comments:num(r.comments),shares:num(r.shares)})).sort((a,b)=>a.date<b.date?-1:1);
-  const ret={};(R.retention||[]).forEach(r=>{if(!r.id)return;(ret[r.id]=ret[r.id]||[]).push({s:+r.sec,p:frac(r.pct)})});
-  const V=(R.videos||[]).filter(v=>v.id&&v.date).map(v=>{const o={};
-    o.id=String(v.id);o.title=String(v.title||'').trim();o.url=v.url;o.thumb=v.thumb;o.date=String(v.date).slice(0,10);o.time=String(v.time||'00:00').slice(0,5);
-    o.desc=String(v.desc||'');o.tags=String(v.tags||'');o.type=String(v.type||'').trim();o.topic=String(v.topic||'').trim();o.hook=String(v.hook||'').trim();o.hooktext=String(v.hooktext||'').trim();
-    ['views','likes','comments','shares','saves','dur','avgw','newf','leads'].forEach(k=>o[k]=num(v[k])||0);
-    ['comp','ret3','mid','fyp','fol','prof','srch','oth'].forEach(k=>o[k]=frac(v[k]));
-    o.eng=o.likes+o.comments+o.shares+o.saves;o.er=o.views?(o.likes+o.comments+o.shares+o.saves)/o.views:0;
-    o.hour=parseInt(o.time)||0;o.dow=dowOf(o.date);o.block=BLOCKS.findIndex(b=>o.hour>=b[2]&&o.hour<b[3]);
-    o.tagList=(o.tags.match(/#[^\s#]+/g)||[]).map(t=>t.toLowerCase());o.ntags=o.tagList.length;
-    o.tlen=o.title.length;o.manual=o.avgw>0||o.comp>0||o.ret3>0||o.fyp>0;
-    o.awp=o.dur&&o.avgw?o.avgw/o.dur:0;
-    o.exp=o.fyp>0?o.fyp>=.5:o.views>=EXP_VIEWS;
-    o.durB=!o.dur?'':o.dur<=15?'15ث أو أقل':o.dur<=30?'16-30ث':o.dur<=60?'31-60ث':'أكثر من دقيقة';
-    o.cls=o.views>=st.high?'high':o.views<LOW_DEF?'low':'mid';
-    o.curve=ret[o.id]&&ret[o.id].length>2?ret[o.id].sort((a,b)=>a.s-b.s):null;
-    return o}).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
-  V.forEach(v=>v.cls=v.views>=st.high?'high':v.views<st.low?'low':'mid');
-  return {st,daily,V,trends:(R.trends||[]).filter(t=>t.name),updated:R.updated||'',biz:!!R.biz,bizError:R.bizError||'',sounds:(R.sounds||[]).filter(x=>x.name)};
+  const V=(R.videos||[]).filter(v=>v.id&&v.date).map(v=>({id:String(v.id),title:String(v.title||'').trim(),desc:String(v.desc||''),url:v.url,thumb:v.thumb,date:String(v.date).slice(0,10),time:String(v.time||'').slice(0,5),
+    views:num(v.views)||0,likes:num(v.likes)||0,comments:num(v.comments)||0,shares:num(v.shares)||0,saves:num(v.saves),dur:num(v.dur)||0,newf:num(v.newf)})).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+  V.forEach(v=>{v.eng=v.likes+v.comments+v.shares+(v.saves||0);v.er=v.views?v.eng/v.views:0;v.hour=parseInt(v.time)||0});
+  const daily=(R.daily||[]).filter(r=>r.date).map(r=>({date:String(r.date).slice(0,10),followers:num(r.followers)})).filter(r=>r.followers!=null).sort((a,b)=>a.date<b.date?-1:1);
+  const acc=R.account||{};const lastF=daily.length?daily[daily.length-1].followers:null;
+  const hasSaves=V.some(v=>v.saves!=null);
+  const T={followers:num(acc.followers)??lastF,likes:num(acc.likes)??sum(V,v=>v.likes),videos:num(acc.videos)??V.length,comments:sum(V,v=>v.comments),shares:sum(V,v=>v.shares),saves:hasSaves?sum(V,v=>v.saves||0):null};
+  // success label per video (baseline = median of the 20 videos before it)
+  V.forEach((v,i)=>{const prev=V.slice(Math.max(0,i-20),i).map(x=>x.views);const base=prev.length>=5?med(prev):med(V.map(x=>x.views));v.base=base;v.r=base?v.views/base:1});
+  const erAvg=V.length?sum(V,v=>v.er)/V.length:0;
+  V.forEach(v=>{const age=dDiff(v.date,TODAY);v.age=age;
+    v.lvl=age<2?'new':(v.views>=10000||v.r>=3)?'star':(v.r>=1.3||(v.r>=1&&v.er>=erAvg*1.3))?'ok':v.r>=.7?'mid':'low'});
+  return {V,daily,T,hasSaves,erAvg,savesInfo:R.saves||null,aud:R.audience||null,updated:R.updated||'',ideas:R.ideas||[],camps:R.campaigns||[],biz:!!R.biz,salla:R.salla||{connected:false,data:{}}};
 }
+const LVL={star:['انتشر ⭐','bz-star'],ok:['ناجح','bz-ok'],mid:['عادي','bz-mid'],low:['أقل من المعتاد','bz-low'],new:['جديد','bz-new']};
 
-/* ranges */
-const RANGES=[['today','اليوم'],['yesterday','أمس'],['week','آخر أسبوع'],['month','الشهر'],['year','السنة'],['all','الكل']];
-function rng(k){const t0=TODAY;let f,t=t0,lab;
-  if(k==='today'){f=t0;lab='اليوم'}else if(k==='yesterday'){f=t=addD(t0,-1);lab='أمس'}else if(k==='week'){f=addD(t0,-6);lab='آخر 7 أيام'}
-  else if(k==='month'){f=addD(t0,-29);lab='آخر 30 يوم'}else if(k==='year'){f=addD(t0,-364);lab='آخر 12 شهر'}
-  else{const a=[...DB.V.map(v=>v.date),...DB.daily.map(d=>d.date)].sort();f=a[0]||addD(t0,-364);lab='كل الفترة'}
-  const len=dDiff(f,t)+1;return {k,f,t,len,lab,pf:addD(f,-len),pt:addD(f,-1)}}
-const inR=(d,a,b)=>d>=a&&d<=b;
-const vidsIn=(a,b)=>DB.V.filter(v=>inR(v.date,a,b));
-
-/* buckets for charts */
-function chartWindow(R){if(R.len<14)return {f:addD(R.t,-29),t:R.t,hiF:R.f,hiT:R.t};return {f:R.f,t:R.t,hiF:null,hiT:null}}
-function gran(W){if(S.gran!=='auto')return S.gran;const n=dDiff(W.f,W.t)+1;return n<=45?'day':n<=200?'week':'month'}
-function buckets(W){const g=gran(W),out=[];
-  if(g==='day'){for(let d=W.f;d<=W.t;d=addD(d,1))out.push({a:d,b:d,l:dl(d),tl:DAYS[dowOf(d)]+' '+dl(d)})}
-  else if(g==='week'){let d=addD(W.f,-dowOf(W.f));for(;d<=W.t;d=addD(d,7)){const e=addD(d,6);out.push({a:d<W.f?W.f:d,b:e>W.t?W.t:e,l:dl(d),tl:'أسبوع '+dl(d)})}}
-  else{let m=W.f.slice(0,7);while(m<=W.t.slice(0,7)){const a=m+'-01',nx=addD(a,32).slice(0,7)+'-01',e=addD(nx,-1);out.push({a:a<W.f?W.f:a,b:e>W.t?W.t:e,l:MONS[+m.slice(5)-1]+(m.slice(0,4)!==TODAY.slice(0,4)?" '"+m.slice(2,4):''),tl:MONS[+m.slice(5)-1]+' '+m.slice(0,4)});m=nx.slice(0,7)}}
-  out.forEach(x=>x.hi=W.hiF&&!(x.b<W.hiF||x.a>W.hiT));return {g,list:out}}
-const GN={day:'يومي',week:'أسبوعي',month:'شهري'};
+/* periods */
+const weekStart=s=>addD(s,-((dowOf(s)+1)%7)); // السبت
+function weeksOfYear(y){const out=[];let w=weekStart(y+'-01-01');while(w<=y+'-12-31'){if(w<=TODAY)out.push(w);w=addD(w,7)}return out.reverse()}
+const wLabel=w=>`${dl(w)} – ${dl(addD(w,5))}`;
+function monthsOfYear(y){const out=[];for(let m=1;m<=12;m++){const k=y+'-'+pad(m);if(k+'-01'<=TODAY)out.push(k)}return out.reverse()}
+const mEnd=k=>addD(addD(k+'-01',32).slice(0,7)+'-01',-1);
+const prevMonth=k=>addD(k+'-01',-1).slice(0,7);
+function stats(a,b){const v=DB.V.filter(x=>x.date>=a&&x.date<=b);const sv=v.filter(x=>x.saves!=null);
+  return {v,count:v.length,views:sum(v,x=>x.views),likes:sum(v,x=>x.likes),comments:sum(v,x=>x.comments),shares:sum(v,x=>x.shares),saves:sv.length?sum(sv,x=>x.saves):null,avg:v.length?sum(v,x=>x.views)/v.length:null}}
+const folAt=d=>{let f=null;for(const x of DB.daily){if(x.date<=d)f=x.followers;else break}return f};
 
 /* ================= CHARTS ================= */
 const tip=$('#tip');
@@ -276,390 +240,189 @@ function showTip(h,ev){tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWid
 function hideTip(){tip.style.opacity=0}
 let RO=null;function reg(el,fn){if(!el)return;el._d=fn;fn();RO.observe(el)}
 const nice=m=>{if(!(m>0))return 1;const p=10**Math.floor(Math.log10(m)),n=m/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
-function frame(W,H,m,lo,hi,yf,labels,xAt){let g='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=H-m.b-(H-m.t-m.b)*i/4;g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text class="ax" x="${m.l-6}" y="${y+4}" text-anchor="end">${esc(yf(v))}</text>`}
-  const n=labels.length,maxL=Math.max(2,Math.floor((W-m.l-m.r)/54)),step=Math.ceil(n/maxL);labels.forEach((l,i)=>{if(i%step===0)g+=`<text class="ax" x="${xAt(i)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`});return g}
-/* bars with optional overlay line (same scale) and threshold lines */
-function bars(el,o){reg(el,()=>{const W=el.clientWidth,H=el.clientHeight;if(W<60)return;const m={l:42,r:8,t:12,b:24},n=o.v.length;
-  if(!n||o.v.every(v=>v==null||v===0)&&!o.allowZero){el.innerHTML=`<div class="empty">${esc(o.empty||'لا توجد بيانات في هذه الفترة')}</div>`;return}
-  const all=o.v.concat(o.line||[]).filter(v=>v!=null);const mx=o.max||nice(Math.max(...all,...(o.refs||[]).map(r=>r.v).filter(v=>v<Math.max(...all)*1.6))*1.1);
-  const bw=(W-m.l-m.r)/n,x=i=>m.l+bw*i+bw/2,y=v=>H-m.b-(H-m.t-m.b)*Math.min(1,v/mx);
-  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bg${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.c||G2}"/><stop offset="1" stop-color="${o.c2||'#a87e3c'}"/></linearGradient><clipPath id="cp${el.id}"><rect x="0" y="${m.t-2}" width="${W}" height="${H-m.t-m.b+2}"/></clipPath></defs>`+frame(W,H,m,0,mx,o.yf||fk,o.l,x)+`<g clip-path="url(#cp${el.id})">`;
-  const w=Math.max(2,Math.min(30,bw*.66));
-  o.v.forEach((v,i)=>{if(v==null)return;const h=Math.max(v>0?2:0,H-m.b-y(v)),r=Math.min(4,w/2,h);const op=o.hi&&!o.hi[i]?.35:1;const col=o.cols?o.cols[i]:`url(#bg${el.id})`;
-    s+=`<path opacity="${op}" fill="${col}" d="M${x(i)-w/2},${H-m.b}V${H-m.b-h+r}Q${x(i)-w/2},${H-m.b-h} ${x(i)-w/2+r},${H-m.b-h}H${x(i)+w/2-r}Q${x(i)+w/2},${H-m.b-h} ${x(i)+w/2},${H-m.b-h+r}V${H-m.b}Z"/>`});
-  (o.refs||[]).forEach(r=>{if(r.v>mx)return;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(r.v)}" y2="${y(r.v)}" stroke="${r.c}" stroke-dasharray="5 5" opacity=".7"/><text class="ax" x="${W-m.r-4}" y="${y(r.v)-5}" text-anchor="end" style="fill:${r.c}">${esc(r.l)}</text>`});
-  if(o.line){let d='';o.line.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(i)+','+y(v)});s+=`<path d="${d}" fill="none" stroke="${o.lc||BL}" stroke-width="2.2" stroke-linejoin="round"/>`}
-  s+='</g>';o.v.forEach((v,i)=>s+=`<rect data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`);
-  el.innerHTML=s+'</svg>';
-  el.querySelectorAll('rect[data-i]').forEach(r=>{const i=+r.dataset.i;r.addEventListener('mousemove',ev=>showTip(o.tip(i),ev));r.addEventListener('mouseleave',hideTip);if(o.click)r.addEventListener('click',()=>o.click(i))});
+/* grouped bars: this vs last per x */
+function groupBars(el,o){reg(el,()=>{const W=el.clientWidth,H=el.clientHeight;if(W<60)return;const m={l:40,r:6,t:10,b:24},n=o.l.length;
+  const all=[...o.a,...o.b].filter(v=>v!=null);if(!all.some(v=>v>0)){el.innerHTML='<div class="empty">ما فيه مشاهدات في الفترتين</div>';return}
+  const mx=nice(Math.max(...all)*1.08),bw=(W-m.l-m.r)/n,y=v=>H-m.b-(H-m.t-m.b)*(v/mx);
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}"/><text class="ax" x="${m.l-6}" y="${yy+4}" text-anchor="end">${esc(fk(v))}</text>`}
+  const w=Math.max(3,Math.min(16,bw*.32)),step=Math.ceil(n/Math.max(2,Math.floor((W-m.l-m.r)/40)));
+  const rb=(x,v,c)=>{if(v==null)return'';const h=Math.max(v>0?2:0,H-m.b-y(v)),r=Math.min(3,w/2,h);return `<path fill="${c}" d="M${x},${H-m.b}V${H-m.b-h+r}Q${x},${H-m.b-h} ${x+r},${H-m.b-h}H${x+w-r}Q${x+w},${H-m.b-h} ${x+w},${H-m.b-h+r}V${H-m.b}Z"/>`};
+  o.l.forEach((l,i)=>{const cx=m.l+bw*i+bw/2;s+=rb(cx-w-1,o.b[i],C_LAST)+rb(cx+1,o.a[i],C_THIS);if(i%step===0)s+=`<text class="ax" x="${cx}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`;s+=`<rect data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`});
+  el.innerHTML=s+'</svg>';el.querySelectorAll('rect[data-i]').forEach(r=>{const i=+r.dataset.i;r.addEventListener('mousemove',ev=>showTip(o.tip(i),ev));r.addEventListener('mouseleave',hideTip)});
 })}
-function lines(el,o){reg(el,()=>{const W=el.clientWidth,H=el.clientHeight;if(W<60)return;const m={l:48,r:10,t:12,b:24},n=o.l.length;
-  const vals=o.s.flatMap(se=>se.v).filter(v=>v!=null);if(vals.length<1){el.innerHTML=`<div class="empty">${esc(o.empty||'لا توجد بيانات')}</div>`;return}
-  let lo=Math.min(...vals),hi=Math.max(...vals);const p=(hi-lo)*.15||Math.max(1,hi*.01);lo=o.zero?0:Math.max(0,lo-p);hi=hi+p;
-  const x=i=>m.l+(n<=1?(W-m.l-m.r)/2:i*(W-m.l-m.r)/(n-1)),y=v=>H-m.b-(H-m.t-m.b)*((v-lo)/(hi-lo||1));
-  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.s[0].c}" stop-opacity=".28"/><stop offset="1" stop-color="${o.s[0].c}" stop-opacity="0"/></linearGradient><clipPath id="lc${el.id}"><rect x="${m.l}" y="${m.t-4}" width="${W-m.l-m.r+4}" height="${H-m.t-m.b+4}"/></clipPath></defs>`+frame(W,H,m,lo,hi,o.yf||fk,o.l,x)+`<g clip-path="url(#lc${el.id})">`;
-  o.s.forEach((se,si)=>{const pts=se.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);if(!pts.length)return;const d='M'+pts.map(p=>p.join(',')).join('L');
-    if(si===0&&pts.length>1)s+=`<path d="${d}L${pts[pts.length-1][0]},${H-m.b}L${pts[0][0]},${H-m.b}Z" fill="url(#lg${el.id})"/>`;
-    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2.2" stroke-linejoin="round"/>`;if(pts.length<=40)pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${se.c}" stroke="#0e1b35" stroke-width="1.5"/>`)});
-  s+=`</g><line class="ch" y1="${m.t}" y2="${H-m.b}" stroke="#8a97b4" opacity="0"/><rect class="hit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/></svg>`;
-  el.innerHTML=s;const ch=el.querySelector('.ch');el.querySelector('.hit').addEventListener('mousemove',ev=>{const b=el.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.round(n<=1?0:(ev.clientX-b.left-m.l)/((W-m.l-m.r)/(n-1)))));ch.setAttribute('x1',x(i));ch.setAttribute('x2',x(i));ch.setAttribute('opacity',.5);showTip(o.tip(i),ev)});
-  el.querySelector('.hit').addEventListener('mouseleave',()=>{ch.setAttribute('opacity',0);hideTip()});
-})}
-function hrows(items,f){const mx=Math.max(...items.map(i=>i.v),1e-9);return '<div class="rows">'+items.map(i=>`<div class="row"><div class="t2"><span>${esc(i.l)}</span><span class="num">${esc((f||pc)(i.v))}${i.n?` · ${i.n} فيديو`:''}</span></div><div class="bar"><i style="width:${Math.max(2,i.v/mx*100).toFixed(1)}%"></i></div></div>`).join('')+'</div>'}
 
-/* ================= UI PIECES ================= */
-const IC={eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/>',plus:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',share:'<path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>',video:'<rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/>',up:'<path d="M4 17l6-6 4 4 7-7M15 8h6v6"/>',down:'<path d="M4 7l6 6 4-4 7 7M15 16h6v-6"/>',spark:'<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-const ico=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
-function kpi(l,v,o={}){let d='';if(o.d!=null&&isFinite(o.d)&&!isNaN(o.d)){const g=o.inv?-o.d:o.d;d=`<div class="d"><span class="${g>0?'up':g<0?'dn':''}">${o.d>0?'▲':o.d<0?'▼':'•'} <span class="num">${Math.abs(o.d*100).toFixed(0)}%</span></span> عن الفترة السابقة</div>`}else if(o.s)d=`<div class="d">${esc(o.s)}</div>`;
-  return `<div class="kpi t-${o.t||'gold'}" ${o.id?`id="${o.id}"`:''}>${ico(o.i||'eye')}<div class="v num">${esc(v)}</div><div class="l">${esc(l)}</div>${d}</div>`}
-function thumb(v,big){const u=safeUrl(v.thumb);return `<div class="th ${big?'big':''}">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="du">${v.dur?Math.floor(v.dur/60)+':'+pad(v.dur%60):'—'}</span></div>`}
-const titleOf=v=>v.title||v.desc.replace(/#[^\s#]+/g,'').trim().slice(0,70)||'فيديو';
-
-/* ================= ANALYSIS ENGINE ================= */
-function ctxOf(base){const vs=base.length>=6?base:DB.V;const recent=vs.slice(-40);
-  const m=med(recent.map(v=>v.views));const er=avg(recent,v=>v.er);
-  const g=(key)=>{const o={};recent.forEach(v=>{const k=key(v);if(k===''||k==null||k<0)return;(o[k]=o[k]||[]).push(v)});return Object.entries(o).filter(([,a])=>a.length>=2).map(([k,a])=>({k,n:a.length,m:med(a.map(x=>x.views)),er:avg(a,x=>x.er)})).sort((a,b)=>b.m-a.m)};
-  return {m,er,shr:avg(recent,v=>v.shares/(v.views||1)),cmr:avg(recent,v=>v.comments/(v.views||1)),comp:avgP(recent,v=>v.comp),ret3:avgP(recent,v=>v.ret3),awp:avgP(recent,v=>v.awp),dur:g(v=>v.durB),blk:g(v=>v.block),day:g(v=>v.dow),ntags:avg(recent,v=>v.ntags)}}
-const KEYW=/اكسل|إكسل|excel|باور|power|بي آي|bi|بيانات|داشبورد|dashboard|تحليل|تقرير|dax|pivot|بايفوت|كويري|query/i;
-function analyze(v,C){C=C||ctxOf(DB.V);const P=[],N=[],T=[];const r=v.views/(C.m||1),age=dDiff(v.date,TODAY);
-  if(r>=2)P.push(`مشاهداته ${r.toFixed(1)}× متوسطك`);else if(r<=.5&&age>=2)N.push(`مشاهداته نص متوسطك أو أقل (${fk(v.views)} مقابل ${fk(C.m)})`);
-  if(v.er>=C.er*1.3&&v.views>50)P.push(`تفاعل عالي ${pc(v.er)} (متوسطك ${pc(C.er)})`);else if(v.er<C.er*.7&&v.views>50)N.push(`تفاعل ضعيف ${pc(v.er)} (متوسطك ${pc(C.er)})`);
-  if(v.views>50&&v.shares/v.views>=C.shr*1.5&&v.shares>=3)P.push('الناس شاركوه أكثر من العادة — محتوى يستاهل ينرسل');
-  if(v.views>50&&v.comments/v.views>=C.cmr*1.5&&v.comments>=3)P.push('فتح نقاش بالتعليقات');
-  const bd=C.dur[0],bb=C.blk[0];
-  if(bd&&v.durB===bd.k)P.push(`مدته ${v.dur}ث ضمن المدة الأنجح عندك (${bd.k})`);
-  else if(bd&&v.durB&&C.dur.length>1&&C.dur.findIndex(x=>x.k===v.durB)>=C.dur.length-1&&v.durB!==bd.k){N.push(`مدته ${v.dur}ث — هالمدة أضعف شي عندك`);T.push(`جرّب نفس الفكرة بمدة ${bd.k}`)}
-  if(bb&&v.block===+bb.k)P.push(`نزل وقت ${BLOCKS[v.block][0]} — أفضل وقت عندك`);
-  else if(bb&&v.block>=0&&C.blk.length>1){const me=C.blk.find(x=>+x.k===v.block);if(me&&me.m<C.m*.7){N.push(`نزل وقت ${BLOCKS[v.block][0]} — وقت ضعيف عندك`);T.push(`انشر وقت ${BLOCKS[+bb.k][0]} (${BLOCKS[+bb.k][1]})`)}}
-  if(v.ntags===0){N.push('بدون هاشتاقات');T.push('حط 3-5 هاشتاقات متخصصة: #اكسل #باور_بي_اي #تحليل_بيانات')}else if(v.ntags>7)N.push(`${v.ntags} هاشتاق — كثير ويشتت تصنيف الفيديو`);
-  if(!KEYW.test(v.title+' '+v.desc)){N.push('العنوان والوصف ما فيها كلمات بحث (اكسل، باور بي آي، بيانات…)');T.push('اكتب كلمة البحث في أول الوصف وعلى الشاشة')}
-  if(v.ret3>0){if(C.ret3&&v.ret3>=C.ret3*1.08)P.push(`الهوك قوي: ${pc(v.ret3,0)} كمّلوا بعد أول 3 ثواني`);else if(C.ret3&&v.ret3<C.ret3*.92){N.push(`الهوك ضعيف: ${pc(1-v.ret3,0)} سحبوا بأول 3 ثواني`);T.push('ابدأ بالنتيجة أو بالمشكلة من أول ثانية، بدون سلام أو مقدمة')}}
-  if(v.comp>0){if(C.comp&&v.comp>=C.comp*1.15)P.push(`${pc(v.comp,0)} كملوه للآخر — أعلى من متوسطك`);else if(C.comp&&v.comp<C.comp*.85){N.push(`بس ${pc(v.comp,0)} كملوه للآخر`);T.push('اختصر الوسط، وحط سبب يخلي المشاهد يكمل ("الخطوة الأخيرة أهم شي")')}}
-  if(v.fyp>0){if(v.fyp>=.5)P.push(`${pc(v.fyp,0)} من مشاهداته من صفحة For You (اكسبلور)`);else N.push(`بس ${pc(v.fyp,0)} من الاكسبلور — أغلب اللي شافوه متابعينك`)}
-  else if(!v.exp&&age>=2&&v.views<EXP_VIEWS)N.push('غالباً ما نزل اكسبلور (شافه جزء من متابعينك بس)');
-  let verdict=r>=1.5?'ناجح':r<=.6?'ضعيف':'متوسط';if(age<2&&verdict==='ضعيف')verdict='جديد';
-  return {P,N,T:[...new Set(T)],verdict,r,age}}
-const vBadge=v=>`<span class="pill ${v==='ناجح'?'g':v==='ضعيف'?'r':'y'}">${v}</span>`;
-
-function groupsCompare(a,b){ /* returns rows comparing two video groups */
-  const mode=(arr,f)=>{const o={};arr.forEach(x=>{const k=f(x);if(k==null||k===''||k<0)return;o[k]=(o[k]||0)+1});const e=Object.entries(o).sort((x,y)=>y[1]-x[1])[0];return e?e[0]:''};
-  const R=[['متوسط المشاهدات',x=>avg(x,v=>v.views),fk],['معدل التفاعل',x=>avg(x,v=>v.er),v=>pc(v)],['متوسط المدة (ثانية)',x=>avg(x,v=>v.dur),v=>isNaN(v)?'—':v.toFixed(0)],
-    ['الوقت الغالب للنشر',x=>{const k=mode(x,v=>v.block);return k===''?'—':BLOCKS[k][0]},null],['اليوم الغالب',x=>{const k=mode(x,v=>v.dow);return k===''?'—':DAYS[k]},null],
-    ['عدد الهاشتاقات',x=>avg(x,v=>v.ntags),v=>isNaN(v)?'—':v.toFixed(1)],['طول العنوان (حرف)',x=>avg(x,v=>v.tlen),v=>isNaN(v)?'—':v.toFixed(0)],
-    ['تعليقات لكل 1000 مشاهدة',x=>avg(x,v=>v.comments/(v.views||1)*1000),v=>isNaN(v)?'—':v.toFixed(1)],['مشاركات لكل 1000 مشاهدة',x=>avg(x,v=>v.shares/(v.views||1)*1000),v=>isNaN(v)?'—':v.toFixed(1)]];
-  if(a.concat(b).some(v=>v.comp>0))R.push(['نسبة اللي كمّلوا الفيديو',x=>avgP(x,v=>v.comp),v=>pc(v,0)]);
-  if(a.concat(b).some(v=>v.ret3>0))R.push(['بقوا بعد أول 3 ثواني',x=>avgP(x,v=>v.ret3),v=>pc(v,0)]);
-  if(a.concat(b).some(v=>v.type))R.push(['نوع المحتوى الغالب',x=>mode(x,v=>v.type)||'—',null]);
-  if(a.concat(b).some(v=>v.hook))R.push(['الهوك الغالب',x=>mode(x,v=>v.hook)||'—',null]);
-  return R.map(([l,f,F])=>{const x=f(a),y=f(b);return {l,a:F?F(x):x,b:F?F(y):y,ra:x,rb:y,num:!!F}})}
-function cmpTable(rows,ha,hb){return `<div class="tw"><table class="cmp"><thead><tr><th>المؤشر</th><th class="n">${esc(ha)}</th><th class="n">${esc(hb)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.l)}</td><td class="n num">${esc(r.a)}</td><td class="n num">${esc(r.b)}</td></tr>`).join('')}</tbody></table></div>`}
-
-function words(vs){const stop=new Set('في من على عن مع هذا هذي هذه اللي الي كيف ليش وش ما لا او أو و يا كل بس انت انا اذا إذا لو عشان حق هو هي تبي تسوي the and for with you your how to of a in is'.split(' '));
-  const o={};vs.forEach(v=>{const seen=new Set();(v.title+' '+v.desc.replace(/#[^\s#]+/g,'')).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).forEach(w=>{if(w.length<3||stop.has(w)||/^\d+$/.test(w)||seen.has(w))return;seen.add(w);(o[w]=o[w]||[]).push(v.views)})});
-  return Object.entries(o).filter(([,a])=>a.length>=2).map(([w,a])=>({w,n:a.length,m:med(a)}))}
-function tagStats(vs){const o={};vs.forEach(v=>v.tagList.forEach(t=>(o[t]=o[t]||[]).push(v.views)));return Object.entries(o).filter(([,a])=>a.length>=2).map(([w,a])=>({w,n:a.length,m:med(a)}))}
-
-/* diagnosis: recent vs before */
-function diagnose(){const V=DB.V;if(V.length<6)return null;
-  let rec=V.filter(v=>v.date>addD(TODAY,-14)),old=V.filter(v=>v.date<=addD(TODAY,-14)&&v.date>addD(TODAY,-60));
-  let la='آخر 14 يوم',lb='قبلها (15-60 يوم)';
-  if(rec.length<3||old.length<3){rec=V.slice(-10);old=V.slice(-20,-10);la='آخر 10 فيديوهات';lb='الـ10 اللي قبلها'}
-  const ma=med(rec.map(v=>v.views)),mb=med(old.map(v=>v.views)),c=chg(ma,mb);
-  const rows=groupsCompare(rec,old);const ch=[];
-  const g=l=>rows.find(r=>r.l===l);
-  const dur=g('متوسط المدة (ثانية)');if(dur.rb&&Math.abs(chg(dur.ra,dur.rb))>=.2)ch.push(`مدة فيديوهاتك ${dur.ra>dur.rb?'زادت':'قلت'} من ${dur.b} إلى ${dur.a} ثانية`);
-  const tm=g('الوقت الغالب للنشر');if(tm.ra!==tm.rb&&tm.ra!=='—')ch.push(`صرت تنشر وقت ${tm.ra} بدل ${tm.rb}`);
-  const tg=g('عدد الهاشتاقات');if(Math.abs(tg.ra-tg.rb)>=1.5)ch.push(`عدد الهاشتاقات ${tg.ra>tg.rb?'زاد':'نقص'} من ${tg.b} إلى ${tg.a}`);
-  const tl=g('طول العنوان (حرف)');if(tl.rb&&Math.abs(chg(tl.ra,tl.rb))>=.35)ch.push(`عناوينك صارت ${tl.ra>tl.rb?'أطول':'أقصر'} (من ${tl.b} إلى ${tl.a} حرف)`);
-  const er=g('معدل التفاعل');if(er.rb&&chg(er.ra,er.rb)<=-.2)ch.push(`التفاعل نزل من ${er.b} إلى ${er.a} — الناس اللي يشوفون الفيديو ما يتفاعلون مثل قبل`);
-  const fa=rec.length/Math.max(1,dDiff(rec[0].date,TODAY)+1)*7,fb=old.length/Math.max(1,dDiff(old[0].date,old[old.length-1].date)+1)*7;
-  if(fb&&Math.abs(chg(fa,fb))>=.3)ch.push(`صرت تنشر ${fa.toFixed(1)} فيديو بالأسبوع بدل ${fb.toFixed(1)}`);
-  const kwA=rec.filter(v=>KEYW.test(v.title+v.desc)).length/rec.length,kwB=old.filter(v=>KEYW.test(v.title+v.desc)).length/old.length;
-  if(kwB-kwA>=.25)ch.push('كلمات البحث (اكسل/باور بي آي/بيانات) قلّت في عناويك الجديدة');
-  return {ma,mb,c,la,lb,rows,ch,rec,old}}
-
-/* ================= PAGES ================= */
-function pOverview(R){
-  const V=vidsIn(R.f,R.t),PV=vidsIn(R.pf,R.pt),noPrev=R.k==='all';
-  const D=DB.daily.filter(d=>inR(d.date,R.f,R.t)&&d.newf!=null),PD=DB.daily.filter(d=>inR(d.date,R.pf,R.pt)&&d.newf!=null);
-  const last=[...DB.daily].reverse().find(d=>d.followers!=null);const firstNew=DB.daily.find(d=>d.newf!=null);
-  const s=(a,k)=>sum(a,x=>x[k]);const dd=(a,b)=>noPrev?null:chg(a,b);
-  const hi=V.filter(v=>v.cls==='high').length,lo=V.filter(v=>v.cls==='low').length;
-  const saves=s(V,'saves');
-  let h='';
-  const dg=diagnose();
-  if(dg&&isFinite(dg.c)){const bad=dg.c<=-.25;h+=`<div class="alert ${bad?'':'ok'}"><h3>${bad?'📉 مشاهداتك نازلة':'📈 أداؤك مستقر أو طالع'}</h3>
-    <div class="big"><div><b class="num">${fk(dg.ma)}</b><span>وسيط المشاهدات · ${esc(dg.la)}</span></div><div><b class="num">${fk(dg.mb)}</b><span>${esc(dg.lb)}</span></div><div><b class="num ${dg.c<0?'dn':'up'}">${dg.c>0?'+':''}${(dg.c*100).toFixed(0)}%</b><span>التغيّر</span></div></div>
-    ${bad?`<p style="margin:6px 0 4px;font-size:14px;color:#e8dcdc">لما الفيديو يوقف عند <b class="num">${fk(dg.ma)}</b> مشاهدة تقريباً، معناه إن تيك توك عرضه على مجموعة صغيرة (غالباً جزء من متابعينك) وما دفعه للاكسبلور. شوف تحت «وش تغيّر في محتواك؟».</p>`:''}</div>`}
-  h+=`<div class="sec">الأرقام الرئيسية</div><div class="grid k2">
-   ${kpi('المتابعون الحاليون',last?fmt(last.followers):'—',{t:'gold',i:'users',s:last?'آخر تحديث '+dl(last.date):''})}
-   ${kpi('المتابعون الجدد',D.length?fmt(s(D,'newf')):'—',{t:'violet',i:'plus',d:D.length&&PD.length?dd(s(D,'newf'),s(PD,'newf')):null,s:D.length?'':(firstNew?'تسجيلها اليومي بدأ '+dl(firstNew.date):'تبدأ من بكرة')})}
-   ${kpi('الفيديوهات المنشورة',fmt(V.length),{t:'gold',i:'video',d:dd(V.length,PV.length)})}
-   ${kpi('المشاهدات',fk(s(V,'views')),{t:'blue',i:'eye',d:dd(s(V,'views'),s(PV,'views'))})}
-   ${kpi('اللايكات',fk(s(V,'likes')),{t:'rose',i:'heart',d:dd(s(V,'likes'),s(PV,'likes'))})}
-   ${kpi('التعليقات',fmt(s(V,'comments')),{t:'teal',i:'chat',d:dd(s(V,'comments'),s(PV,'comments'))})}
-   ${kpi('المشاركات',fmt(s(V,'shares')),{t:'blue',i:'share',d:dd(s(V,'shares'),s(PV,'shares'))})}
-   ${kpi('مرات الحفظ',saves?fmt(saves):'—',{t:'violet',i:'save',s:saves?'':'تيك توك ما يرسلها تلقائياً — أدخلها من صفحة الفيديو'})}
-   ${kpi('فيديوهات عالية المشاهدات',V.length?pc(hi/V.length,0):'—',{t:'teal',i:'up',s:`${hi} من ${V.length} · أكثر من ${fk(DB.st.high)}`})}
-   ${kpi('فيديوهات منخفضة المشاهدات',V.length?pc(lo/V.length,0):'—',{t:'rose',i:'down',s:`${lo} من ${V.length} · أقل من ${fmt(DB.st.low)}`})}
-  </div>`;
-  if(dg){h+=`<div class="sec">وش تغيّر في محتواك؟</div><p class="sub">مقارنة ${esc(dg.la)} مع ${esc(dg.lb)} — هنا غالباً سبب النزول</p><div class="grid g2">
-   <div class="card"><h3>أبرز التغييرات</h3><ul class="list why">${dg.ch.length?dg.ch.map(c=>'<li>'+esc(c)+'</li>').join(''):'<li>ما فيه تغيير واضح في المدة والوقت والهاشتاقات — الفرق غالباً في الهوك وفكرة الفيديو. أدخل أرقام الاحتفاظ من صفحة الفيديوهات عشان نعرف أكثر.</li>'}</ul></div>
-   <div class="card">${cmpTable(dg.rows,dg.la,dg.lb)}</div></div>`}
-  const W=chartWindow(R),B=buckets(W);
-  h+=`<div class="sec">النمو والتفاعل</div>
-  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3>أداء الفيديوهات حسب تاريخ النشر</h3><p class="hint" style="margin:0">مجموع أرقام الفيديوهات اللي نزلت في كل ${B.g==='day'?'يوم':B.g==='week'?'أسبوع':'شهر'}${W.hiF?' · المظلل = فترتك المختارة':''}</p></div>
-   <select class="gsel" id="gsel" aria-label="تجميع الرسم"><option value="auto">تلقائي (${GN[gran({...W})]})</option><option value="day">يومي</option><option value="week">أسبوعي</option><option value="month">شهري</option></select></div>
-   <div class="seg" id="mseg">${[['views','المشاهدات'],['likes','اللايكات'],['comments','التعليقات'],['shares','المشاركات'],['er','معدل التفاعل']].map(([k,l])=>`<button data-m="${k}" class="${S.metric===k?'on':''}">${l}</button>`).join('')}</div>
-   <div class="fig t" id="c_main"></div></div>
-  <div class="grid g2" style="margin-top:12px">
-   <div class="card"><h3>المتابعون</h3><p class="hint">إجمالي المتابعين يومياً${firstNew?' · التسجيل اليومي بدأ '+dl(DB.daily[0].date):''}</p><div class="fig s" id="c_fol"></div></div>
-   <div class="card"><h3>المتابعون الجدد</h3><p class="hint">صافي المتابعين الجدد لكل ${B.g==='day'?'يوم':B.g==='week'?'أسبوع':'شهر'}</p><div class="fig s" id="c_nf"></div></div>
-   <div class="card"><h3>عدد الفيديوهات المنشورة</h3><p class="hint">لكل ${B.g==='day'?'يوم':B.g==='week'?'أسبوع':'شهر'}</p><div class="fig s" id="c_cnt"></div></div>
-   <div class="card"><h3>مصادر المشاهدات</h3><p class="hint">من وين جاك المشاهدين (للفيديوهات اللي أدخلت أرقامها)</p><div id="src"></div></div>
-  </div>
-  <div class="sec">تطور الأداء فيديو بفيديو</div><p class="sub">كل عمود فيديو بترتيب النشر · الخط الأزرق متوسط آخر 5 فيديوهات · اضغط على أي عمود لتفاصيله</p>
-  <div class="card"><div class="fig t" id="c_seq"></div></div>
-  <div class="sec">أفضل أوقات النشر</div>
-  <div class="card"><p class="hint" id="heatHint"></p><div class="seg" id="hseg"><button data-h="views" class="${S.heat==='views'?'on':''}">المشاهدات</button><button data-h="er" class="${S.heat==='er'?'on':''}">التفاعل</button></div><div id="heat"></div></div>`;
-  $('#page').innerHTML=h;
-  $('#gsel').value=S.gran;
-  const L=B.list.map(x=>x.l),TL=B.list.map(x=>x.tl),HI=W.hiF?B.list.map(x=>x.hi):null;
-  const vb=B.list.map(x=>vidsIn(x.a,x.b));
-  const mv=S.metric==='er'?vb.map(a=>a.length?sum(a,v=>v.eng)/Math.max(1,sum(a,v=>v.views)):null):vb.map(a=>sum(a,v=>v[S.metric]));
-  const mName={views:'المشاهدات',likes:'اللايكات',comments:'التعليقات',shares:'المشاركات',er:'معدل التفاعل'}[S.metric];
-  bars($('#c_main'),{v:mv,l:L,hi:HI,yf:S.metric==='er'?(x=>pc(x,0)):fk,tip:i=>`<b>${esc(TL[i])}</b><br>${mName}: <b>${S.metric==='er'?pc(mv[i]):fmt(mv[i])}</b><br>${vb[i].length} فيديو`});
-  const fd=DB.daily.filter(d=>d.followers!=null&&inR(d.date,W.f,W.t));
-  lines($('#c_fol'),{l:fd.map(d=>dl(d.date)),s:[{c:G,v:fd.map(d=>d.followers)}],yf:fmt,empty:'يتجمع يوم بعد يوم من تاريخ الربط',tip:i=>`<b>${dl(fd[i].date)}</b><br>المتابعون: <b>${fmt(fd[i].followers)}</b>${fd[i].newf!=null?'<br>صافي اليوم: '+fmt(fd[i].newf):''}`});
-  const nf=B.list.map(x=>{const a=DB.daily.filter(d=>inR(d.date,x.a,x.b)&&d.newf!=null);return a.length?sum(a,d=>d.newf):null});
-  bars($('#c_nf'),{v:nf,l:L,hi:HI,c:'#c8b8ff',c2:'#7a64d6',empty:'يبدأ يظهر بعد يومين من الربط',tip:i=>`<b>${esc(TL[i])}</b><br>متابعون جدد: <b>${nf[i]==null?'—':fmt(nf[i])}</b>`});
-  const cn=vb.map(a=>a.length);bars($('#c_cnt'),{v:cn,l:L,hi:HI,yf:x=>Number.isInteger(x)?x:'',allowZero:true,tip:i=>`<b>${esc(TL[i])}</b><br>${cn[i]} فيديو`});
-  const SV=(V.length?V:DB.V).filter(v=>v.fyp>0);
-  $('#src').innerHTML=SV.length?hrows((SV.some(v=>v.fol+v.prof+v.srch>0)?[['For You (الاكسبلور)','fyp'],['المتابعين (Following)','fol'],['البروفايل','prof'],['البحث','srch'],['أخرى','oth']]:[['For You (الاكسبلور)','fyp'],['باقي المصادر (متابعين، بروفايل، بحث)','rest']]).map(([l,k])=>({l,v:sum(SV,v=>(k==='rest'?1-v.fyp:v[k])*v.views)/Math.max(1,sum(SV,v=>v.views))})))+`<p class="hint" style="margin-top:8px">من ${SV.length} فيديو أدخلت أرقامه</p>`
-    :`<div class="empty">تيك توك ما يرسل مصادر المشاهدات تلقائياً.<br>افتح أي فيديو من صفحة <b>الفيديوهات</b> ← «أدخل أرقام الفيديو» وحط نسبة For You.</div>`;
-  const seqV=(V.length>=5?V:DB.V).slice(-40),sv=seqV.map(v=>v.views),ma=sv.map((_,i)=>i<2?null:med(sv.slice(Math.max(0,i-4),i+1)));
-  bars($('#c_seq'),{v:sv,l:seqV.map(v=>dl(v.date)),line:ma,cols:seqV.map(v=>v.cls==='high'?GR:v.cls==='low'?RD:G),refs:[{v:DB.st.high,l:'10K عالية',c:GR},{v:DB.st.low,l:fmt(DB.st.low)+' منخفضة',c:RD}],
-    tip:i=>`<b>${esc(titleOf(seqV[i]).slice(0,60))}</b><br>${dl(seqV[i].date)} · ${esc(seqV[i].time)}<br>المشاهدات: <b>${fmt(sv[i])}</b><br>التفاعل: ${pc(seqV[i].er)}`,click:i=>openVideo(seqV[i].id)});
-  drawHeat(V.length>=8?V:DB.V,V.length<8);
+/* ================= HOME ================= */
+const TIPS=['كل فيديو تنشرينه خطوة، حتى اللي ما انتشر علّمك شي جديد.','النمو الحقيقي بطيء وثابت… والاستمرار هو اللي يفرق.','مشروعك يكبر بكل يوم تشتغلين عليه، حتى لو ما بان الحين.','الأرقام تتغير كل يوم، بس خبرتك تتراكم وما تروح.','فيديو واحد ممكن يغيّر كل شي — كمّلي.','لا تقارنين بدايتك بنص طريق غيرك.','اليوم الصعب ما يعني إن الطريق غلط.','أنتِ تبنين شي حقيقي يا رزان، والبنيان يحتاج وقت.','كل فيديو ضعيف درس مجاني للفيديو الجاي.','الجمهور الصح يجي مع الاستمرار، مو مع الصدفة.','خذي نفس، اشربي قهوتك، وابدئي بفيديو واحد بس.','التعب اللي اليوم هو الإنجاز اللي بكرة.','ما فيه حساب كبير بدأ كبير.','أنتِ أقرب للنجاح من ما تتخيلين.','المحتوى اللي يفيد الناس دايم يلقى طريقه.','ركّزي على اللي بيدك: فكرة واضحة وأول 3 ثواني قوية.','الشغف يبدأ المشروع، والانضباط يكمّله.','افتخري بكل خطوة، حتى الصغيرة منها.','اللي يستمر سنة، يشوف نتايج ما توقعها.','إضاء بدأت بفكرة… وأنتِ اللي خليتيها حقيقة.'];
+function welcome(){const h=new Date().getHours();const g=h<12?'صباح الخير':'مساء الخير';const t=TIPS[Math.floor((Date.now()/864e5))%TIPS.length];
+  return `<div class="welcome"><h1>${g} يا رزان 👋</h1><p>${esc(t)}</p><small>${DB.updated?'آخر تحديث للبيانات: '+bd(dl(DB.updated.slice(0,10)))+' · '+bd(DB.updated.slice(11,16)):''}</small></div>`}
+function totals(){const T=DB.T;const it=[['المتابعون',T.followers],['اللايكات',T.likes],['الفيديوهات',T.videos],['التعليقات',T.comments],['المشاركات',T.shares],['مرات الحفظ',T.saves]];
+  return `<div class="panel"><div class="ph"><h2>إجمالي الحساب</h2><span class="sub">من بداية الحساب · ما يتأثر بالفلاتر</span></div><div class="totals">${it.map(([l,v])=>`<div><b class="n">${fmt(v)}</b><span>${l}</span>${l==='مرات الحفظ'&&v==null?'<em>تظهر خلال ساعات من تحديث الكود</em>':''}</div>`).join('')}</div></div>`}
+function chgTxt(a,b){if(a==null||b==null)return '';const d=a-b;if(!d)return '<i>بدون تغيير</i>';const t=b>=5?Math.abs(d/b*100).toFixed(0)+'%':fmt(Math.abs(d));return `<i class="${d>0?'up':'down'}"><span class="n">${d>0?'▲':'▼'} ${t}</span></i>`}
+function deltaTxt(a,b,lbl){if(a==null&&b==null)return '<i>—</i>';return `${chgTxt(a,b)}${b!=null?` <i>· ${lbl||'السابق'} <span class="n">${fmt(b)}</span></i>`:''}`}
+function periodBlock(kind){
+  const isW=kind==='w';const key=isW?S.week:S.month;
+  const a=isW?key:key+'-01',b=isW?addD(key,6):mEnd(key);
+  const pa=isW?addD(key,-7):prevMonth(key)+'-01',pb=isW?addD(key,-1):mEnd(prevMonth(key));
+  const A=stats(a,b),B=stats(pa,pb);
+  const opts=isW?weeksOfYear(S.year).map(w=>`<option value="${w}" ${w===key?'selected':''}>${wLabel(w)}${w===weekStart(TODAY)?' (الحالي)':''}</option>`).join('')
+                :monthsOfYear(S.year).map(k=>`<option value="${k}" ${k===key?'selected':''}>${MONAR[+k.slice(5)-1]} ${k.slice(0,4)}${k===TODAY.slice(0,7)?' (الحالي)':''}</option>`).join('');
+  const lastLbl=isW?'الأسبوع الماضي':'الشهر الماضي';
+  const minis=[['الفيديوهات','count'],['اللايكات','likes'],['التعليقات','comments'],['المشاركات','shares'],['الحفظ','saves'],['متوسط المشاهدات','avg']];
+  const fol=(folAt(b)!=null&&folAt(addD(a,-1))!=null)?folAt(b)-folAt(addD(a,-1)):null;
+  const rows=[['المشاهدات','views'],['اللايكات','likes'],['التعليقات','comments'],['المشاركات','shares'],['الحفظ','saves'],['متوسط المشاهدات للفيديو','avg']];
+  const cmp=rows.map(([l,k])=>{const x=A[k],y=B[k];if(x==null&&y==null)return'';const mx=Math.max(x||0,y||0,1);return `<div class="cr"><div class="t"><span>${l}</span>${chgTxt(x,y)}</div><div class="bars2">
+     <div class="b2"><span class="lb">${isW?'هالأسبوع':'هالشهر'}</span><div class="tr"><i style="width:${((x||0)/mx*100).toFixed(1)}%;background:${C_THIS}"></i></div><span class="v">${fmt(x)}</span></div>
+     <div class="b2"><span class="lb">${isW?'الماضي':'الماضي'}</span><div class="tr"><i style="width:${((y||0)/mx*100).toFixed(1)}%;background:${C_LAST}"></i></div><span class="v">${fmt(y)}</span></div></div></div>`}).join('');
+  const sorted=[...A.v].sort((x,y)=>y.views-x.views||y.likes-x.likes);const best=sorted[0],worst=sorted.length>1?sorted[sorted.length-1]:null;
+  const title=isW?`أداء الأسبوع`:`أداء الشهر`;
+  const range=isW?`السبت ${bd(dl(a))} – الخميس ${bd(dl(addD(a,5)))}`:`${MONAR[+key.slice(5)-1]} ${key.slice(0,4)}`;
+  return `<div class="panel" id="p_${kind}"><div class="ph"><div><h2>${title}</h2><span class="sub">${range} · مقارنة مع ${lastLbl}</span></div><select class="sel" data-sel="${kind}" aria-label="اختيار الفترة">${opts}</select></div>
+   <div class="minis">${minis.map(([l,k])=>`<div class="mini"><span>${l}</span><b class="n">${k==='saves'&&A[k]==null?'—':fmt(A[k])}</b>${deltaTxt(A[k],B[k],'الماضي')}</div>`).join('')}</div>
+   ${fol!=null?`<p class="note">المتابعون الجدد ${isW?'هالأسبوع':'هالشهر'}: <b class="n ${fol>=0?'up':'down'}">${fol>=0?'+':''}${fmt(fol)}</b></p>`:''}
+   <div class="g2" style="margin-top:14px"><div><div class="legend"><span><i style="background:${C_THIS}"></i>${isW?'هالأسبوع':'هالشهر'}</span><span><i style="background:${C_LAST}"></i>${lastLbl}</span></div><div class="cmp">${cmp}</div></div>
+    <div><div class="legend"><span>مشاهدات الفيديوهات حسب يوم النشر</span></div><div class="fig" id="ch_${kind}"></div></div></div>
+   <div class="ph" style="margin:16px 0 8px"><h2 style="font-size:15px">أفضل وأقل فيديو</h2><span class="sub">حسب المشاهدات · اضغطي لفتح الفيديو</span></div>
+   ${best?`<div class="vids">${vcard(best,'best','الأفضل')}${worst?vcard(worst,'worst','الأقل'):''}</div>`:`<div class="empty">ما نزل فيديو في هذي الفترة</div>`}
+   <p class="note">الأرقام لفيديوهات نزلت خلال الفترة (مشاهداتها ولايكاتها لين اليوم)${DB.hasSaves?'':' · الحفظ يظهر خلال ساعات من تحديث الكود'}.</p></div>`;
 }
-function drawHeat(vs,fallback){const k=S.heat;const cell=(d,b)=>{const a=vs.filter(v=>v.dow===d&&v.block===b);return a.length?{v:k==='views'?med(a.map(x=>x.views)):avg(a,x=>x.er),n:a.length}:null};
-  const all=[];for(let d=0;d<7;d++)BLOCKS.forEach((_,b)=>{const c=cell(d,b);if(c)all.push(c.v)});const mx=Math.max(...all,1e-9);
-  let h=`<div class="heat" style="grid-template-columns:52px repeat(${BLOCKS.length},minmax(0,1fr))"><div class="h"></div>${BLOCKS.map(b=>`<div class="h">${b[0]}</div>`).join('')}`;
-  for(let d=0;d<7;d++){h+=`<div class="h">${DAYS[d]}</div>`;BLOCKS.forEach((_,b)=>{const c=cell(d,b);h+=c?`<div style="background:rgba(212,175,106,${(.08+.8*c.v/mx).toFixed(2)});color:${c.v/mx>.55?'#1b1407':'#e9dcc0'}" title="${esc(DAYS[d]+' '+BLOCKS[b][0]+': '+c.n+' فيديو')}">${k==='views'?fk(c.v):pc(c.v,0)}</div>`:'<div style="background:rgba(255,255,255,.03);color:#3d4a68">·</div>'})}
-  $('#heat').innerHTML=h+'</div>';
-  const C=ctxOf(vs),bd=k==='views'?C.blk[0]:[...C.blk].sort((a,b)=>b.er-a.er)[0],dy=C.day[0];
-  $('#heatHint').innerHTML=(k==='views'?'وسيط المشاهدات':'متوسط التفاعل')+' حسب يوم ووقت النشر ('+BLOCKS.map(b=>b[0]+' '+b[1]).join('، ')+')'+(fallback?' (كل الفيديوهات لأن فيديوهات الفترة قليلة)':'')+(bd?` · <b style="color:var(--gold2)">أفضل وقت: ${BLOCKS[+bd.k][0]} ${BLOCKS[+bd.k][1]}</b>`:'')+(dy?` · <b style="color:var(--gold2)">أفضل يوم: ${DAYS[+dy.k]}</b>`:'');
+function thumb(v){const u=safeUrl(v.thumb);return `<div class="th">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="play">▶</span></div>`}
+const titleOf=v=>v.title||v.desc.replace(/#[^\s#]+/g,'').trim().slice(0,70)||v.desc.slice(0,70)||'فيديو';
+function vcard(v,cls,lbl){const u=safeUrl(v.url);return `<a class="vc" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}>${thumb(v)}<div class="vt"><span class="tag ${cls}">${lbl}</span><b>${esc(titleOf(v))}</b>
+  <div class="st"><span>👁 <span class="n">${fmt(v.views)}</span></span><span>♥ <span class="n">${fmt(v.likes)}</span></span><span>💬 <span class="n">${fmt(v.comments)}</span></span><span>↗ <span class="n">${fmt(v.shares)}</span></span>${v.saves!=null?`<span>🔖 <span class="n">${fmt(v.saves)}</span></span>`:''}</div><div class="st">${bd(dl(v.date))} · ${bd(v.time)}</div></div></a>`}
+function drawPeriodChart(kind){const isW=kind==='w',key=isW?S.week:S.month;
+  if(isW){const a=key,pa=addD(key,-7);const A=[],B=[];for(let i=0;i<7;i++){A.push(stats(addD(a,i),addD(a,i)).views);B.push(stats(addD(pa,i),addD(pa,i)).views)}
+    groupBars($('#ch_w'),{l:WDAYS,a:A,b:B,tip:i=>`<b>${WDAYS[i]}</b><br>هالأسبوع (${dl(addD(a,i))}): <b>${fmt(A[i])}</b><br>الماضي (${dl(addD(pa,i))}): ${fmt(B[i])}`})}
+  else{const a=key+'-01',pk=prevMonth(key);const n=Math.max(+mEnd(key).slice(8),+mEnd(pk).slice(8));const L=[],A=[],B=[];
+    for(let i=0;i<n;i+=7){const lab=(i+1)+'-'+Math.min(n,i+7);L.push(lab);const ae=Math.min(+mEnd(key).slice(8),i+7),be=Math.min(+mEnd(pk).slice(8),i+7);
+      A.push(i+1<=+mEnd(key).slice(8)?stats(key+'-'+pad(i+1),key+'-'+pad(ae)).views:null);B.push(i+1<=+mEnd(pk).slice(8)?stats(pk+'-'+pad(i+1),pk+'-'+pad(be)).views:null)}
+    groupBars($('#ch_m'),{l:L,a:A,b:B,tip:i=>`<b>الأيام ${L[i]}</b><br>هالشهر: <b>${fmt(A[i])}</b><br>الشهر الماضي: ${fmt(B[i])}`})}}
+function hoursBlock(){
+  if(DB.aud&&DB.aud.hours&&DB.aud.hours.some(x=>x>0)){const h=DB.aud.hours,mx=Math.max(...h);const top=[...h.keys()].sort((a,b)=>h[b]-h[a]).slice(0,3);
+    return `<div class="panel"><div class="ph"><h2>متى متابعينك موجودين؟</h2><span class="sub">متوسط عدد المتابعين النشطين لكل ساعة (من تيك توك)</span></div>
+     <p style="margin:0 0 10px">أكثر الأوقات: ${top.sort((a,b)=>a-b).map(x=>'<b>'+hourLbl(x)+'</b>').join('، ')} — انشري قبلها بساعة.</p>
+     <div class="hours">${h.map((v,i)=>`<div><div class="bar"><i class="${top.includes(i)?'top':''}" style="height:${(v/mx*100).toFixed(0)}%"></i></div>${i%2===0?i:''}</div>`).join('')}</div></div>`}
+  // fallback: posting performance by hour
+  const vs=DB.V.slice(-80);const buckets=[];for(let i=0;i<12;i++){const a=vs.filter(v=>Math.floor(v.hour/2)===i);buckets.push({h:i*2,n:a.length,m:a.length?med(a.map(v=>v.views)):0})}
+  const mx=Math.max(...buckets.map(b=>b.m),1);const top=[...buckets].filter(b=>b.n>=2).sort((a,b)=>b.m-a.m).slice(0,2);
+  return `<div class="panel"><div class="ph"><h2>أفضل وقت تنشرين فيه</h2><span class="sub">وسيط المشاهدات حسب ساعة النشر (آخر ${vs.length} فيديو)</span></div>
+   ${top.length?`<p style="margin:0 0 10px">فيديوهاتك تجيب أكثر لما تنزل ${top.map(b=>'<b>من '+hourLbl(b.h)+' إلى '+hourLbl(b.h+2)+'</b>').join(' أو ')}.</p>`:''}
+   <div class="hours">${buckets.map(b=>`<div title="${b.n} فيديو"><div class="bar"><i class="${top.includes(b)?'top':''}" style="height:${(b.m/mx*100).toFixed(0)}%"></i></div>${hourLbl(b.h)}</div>`).join('')}</div>
+   <p class="note">أوقات تواجد متابعينك بالساعة يعطيها تيك توك لحسابات الأعمال فقط، وتطلع هنا تلقائياً لو ربطتيه. تقدرين تشوفينها الحين في التطبيق: البروفايل ← ☰ ← أدوات صانع المحتوى ← التحليلات ← المتابعون.</p></div>`}
+const hourLbl=h=>{h=h%24;return h===0?'12ص':h<12?h+'ص':h===12?'12م':(h-12)+'م'};
+function successBlock(){
+  const isW=S.succScope==='week';const a=isW?S.week:S.month+'-01',b=isW?addD(S.week,6):mEnd(S.month);
+  let vs=DB.V.filter(v=>v.date>=a&&v.date<=b);if(S.succScope==='year')vs=DB.V.filter(v=>v.date.slice(0,4)===String(S.year));
+  const cnt=k=>vs.filter(v=>v.lvl===k).length;const list=(S.succ==='all'?vs:vs.filter(v=>v.lvl===S.succ)).slice().reverse();
+  return `<details class="fold" id="succ" ${S.succOpen?'open':''}><summary>قياس نجاح الفيديوهات <small>${vs.length} فيديو · ${cnt('star')+cnt('ok')} ناجح</small></summary><div class="in">
+   <div class="crit"><div><b>⭐ انتشر</b>مشاهداته 3 أضعاف معدلك أو أكثر من 10 آلاف</div><div><b>✅ ناجح</b>أعلى من معدلك بـ 30%، أو مساوي له مع تفاعل عالي</div><div><b>➖ عادي</b>قريب من معدلك</div><div><b>⚠️ أقل من المعتاد</b>أقل من 70% من معدلك</div></div>
+   <p class="note" style="margin:-4px 0 10px">«معدلك» = وسيط مشاهدات آخر 20 فيديو قبله، عشان المقارنة تكون عادلة مع نمو الحساب. الفيديو اللي عمره أقل من يومين «جديد».</p>
+   <div class="chips">${[['week','الأسبوع المختار'],['month','الشهر المختار'],['year','السنة']].map(([k,l])=>`<button class="chip ${S.succScope===k?'on':''}" data-sc="${k}">${l}</button>`).join('')}</div>
+   <div class="chips">${[['all','الكل',vs.length],['star','انتشر',cnt('star')],['ok','ناجح',cnt('ok')],['mid','عادي',cnt('mid')],['low','أقل',cnt('low')],['new','جديد',cnt('new')]].map(([k,l,c])=>`<button class="chip ${S.succ===k?'on':''}" data-sf="${k}">${l} <span class="n">${c}</span></button>`).join('')}</div>
+   ${list.length?list.map(v=>{const u=safeUrl(v.url);return `<a class="row" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}>${thumb(v)}<div class="vt"><b>${esc(titleOf(v))}</b><div class="st">${bd(dl(v.date))} · <span>${v.lvl==='new'?'—':'×'+v.r.toFixed(1)+' من معدلك'}</span></div></div><span class="badge ${LVL[v.lvl][1]}">${LVL[v.lvl][0]}</span><div class="rv"><b>${fk(v.views)}</b>${fk(v.likes)} ♥</div></a>`}).join(''):'<div class="empty">ما فيه فيديوهات هنا</div>'}
+  </div></details>`}
+function pHome(){
+  if(!S.week||!weeksOfYear(S.year).includes(S.week))S.week=weeksOfYear(S.year).includes(weekStart(TODAY))?weekStart(TODAY):weeksOfYear(S.year)[0];
+  if(!S.month||!monthsOfYear(S.year).includes(S.month))S.month=monthsOfYear(S.year).includes(TODAY.slice(0,7))?TODAY.slice(0,7):monthsOfYear(S.year)[0];
+  $('#page').innerHTML=welcome()+totals()+periodBlock('w')+periodBlock('m')+hoursBlock()+successBlock();
+  drawPeriodChart('w');drawPeriodChart('m');
 }
 
-function vRow(v,C,showWhy){const a=analyze(v,C);return `<div class="vrow" data-v="${esc(v.id)}">${thumb(v)}<div class="vt"><b>${esc(titleOf(v))}</b><small>${bd(dl(v.date))} · ${bd(esc(v.time))} · ${bd((v.dur||'—')+' ثانية')} ${vBadge(a.verdict)} ${v.exp?'<span class="pill g">اكسبلور'+(v.fyp>0?'':' (تقدير)')+'</span>':''}</small>
-  ${showWhy?`<ul class="reasons">${(showWhy==='good'?a.P:a.N).slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>أداؤه قريب من متوسطك</li>'}</ul>`:''}</div>
-  <div class="vnum"><b class="num">${fk(v.views)}</b><span>مشاهدة</span><span class="num" style="color:var(--mut)">${pc(v.er)} تفاعل</span></div></div>`}
-function pVideos(R){
-  let V=vidsIn(R.f,R.t);const few=V.length<5,base=few?DB.V:V,C=ctxOf(base);
-  const M=V.filter(v=>v.manual);
-  let h=`${few?`<div class="card" style="margin-top:8px;font-size:13.5px;color:var(--mut)">فيديوهات «${esc(R.lab)}» ${V.length} بس، فالتحليل تحت على كل فيديوهاتك (${DB.V.length}).</div>`:''}
-  <div class="sec">ملخص الفيديوهات</div><div class="grid k2">
-   ${kpi('عدد الفيديوهات',fmt(V.length),{t:'gold',i:'video'})}
-   ${kpi('متوسط المشاهدات',fk(avg(V,v=>v.views)),{t:'blue',i:'eye',s:'الوسيط '+fk(med(V.map(v=>v.views)))})}
-   ${kpi('متوسط التفاعل',pc(avg(V,v=>v.er)),{t:'rose',i:'heart',s:'لايك+تعليق+مشاركة+حفظ ÷ مشاهدات'})}
-   ${kpi('نزلت اكسبلور',V.length?pc(V.filter(v=>v.exp).length/V.length,0):'—',{t:'teal',i:'spark',s:V.filter(v=>v.exp).length+' فيديو · تقدير: '+fk(EXP_VIEWS)+'+ مشاهدة أو For You 50%+'})}
-   ${kpi('متوسط وقت المشاهدة',M.some(v=>v.avgw)?avgP(M,v=>v.avgw).toFixed(1)+'ث':'—',{t:'violet',i:'clock',s:M.length?'من '+M.length+' فيديو أدخلت أرقامه':'أدخله من الفيديو'})}
-   ${kpi('كمّلوا الفيديو للآخر',M.some(v=>v.comp)?pc(avgP(M,v=>v.comp),0):'—',{t:'gold',i:'eye',s:M.some(v=>v.comp)?'يعني '+pc(1-avgP(M,v=>v.comp),0)+' ما كمّلوه':'أدخله من الفيديو'})}
-  </div>`;
-  const byEng=[...base].sort((a,b)=>b.eng-a.eng);
-  h+=`<div class="sec">🏆 أكثر الفيديوهات تفاعلاً — وليه؟</div><div class="card">${byEng.slice(0,5).map(v=>vRow(v,C,'good')).join('')}</div>
-  <div class="sec">⚠️ أقل الفيديوهات تفاعلاً — وليه؟</div><div class="card">${byEng.filter(v=>dDiff(v.date,TODAY)>=2).slice(-5).reverse().map(v=>vRow(v,C,'bad')).join('')||'<div class="empty">—</div>'}</div>`;
-  const sorted=[...base].sort((a,b)=>b.views-a.views),q=Math.max(2,Math.round(sorted.length/4)),top=sorted.slice(0,q),bot=sorted.slice(-q);
-  const rows=groupsCompare(top,bot);
-  const dev=[],avoid=[];
-  const g=l=>rows.find(r=>r.l===l);
-  const du=g('متوسط المدة (ثانية)');if(du.ra&&du.rb){if(du.ra<du.rb*.85)dev.push(`الفيديوهات الناجحة أقصر (${du.a} ثانية مقابل ${du.b}) — اختصر`);else if(du.ra>du.rb*1.15)dev.push(`الفيديوهات الناجحة أطول وفيها شرح أعمق (${du.a} ثانية مقابل ${du.b})`)}
-  const tm=g('الوقت الغالب للنشر');if(tm.ra!==tm.rb&&tm.ra!=='—'){dev.push(`انشر وقت ${tm.ra} — هو الغالب في الناجحة`);avoid.push(`النشر وقت ${tm.rb} (الغالب في الضعيفة)`)}
-  const tg=g('عدد الهاشتاقات');if(Math.abs(tg.ra-tg.rb)>=1)dev.push(`الناجحة فيها ${tg.a} هاشتاق تقريباً مقابل ${tg.b} في الضعيفة`);
-  const cm=g('تعليقات لكل 1000 مشاهدة');if(cm.ra>cm.rb*1.3)dev.push('الناجحة تفتح نقاش (تعليقات أكثر) — اختم بسؤال');
-  const sh=g('مشاركات لكل 1000 مشاهدة');if(sh.ra>sh.rb*1.3)dev.push('الناجحة تنشارك أكثر — قدّم معلومة الناس يرسلونها لزملائهم');
-  const kw=words(base).sort((a,b)=>b.m-a.m),tgs=tagStats(base).sort((a,b)=>b.m-a.m);
-  if(kw[0])dev.push(`كلمات تجيب مشاهدات: ${kw.slice(0,4).map(x=>'«'+x.w+'»').join('، ')}`);
-  avoid.length=0;
-  if(tm.ra!==tm.rb&&tm.rb!=='—')avoid.push(`لا تنشر وقت ${tm.rb}: أغلب فيديوهاتك الضعيفة نزلت فيه، بينما الناجحة نزلت وقت ${tm.ra}.`);
-  const noExp=bot.filter(v=>!v.exp).length;if(noExp>=2)avoid.push(`${noExp} من أضعف ${bot.length} فيديوهات ما نزلت اكسبلور — يعني تيك توك عرضها على عدد قليل لأن الناس سحبوا بسرعة. لا تبدأ الفيديو بسلام أو مقدمة، ابدأ بالنتيجة أو المشكلة من أول ثانية.`);
-  if(du.ra&&du.rb&&du.rb>du.ra*1.2)avoid.push(`لا تطوّل الفيديو: متوسط الضعيفة ${du.b} ثانية والناجحة ${du.a} ثانية. احذف أي جزء ما فيه فايدة مباشرة.`);
-  const erR=g('معدل التفاعل');if(erR.rb<erR.ra*.75)avoid.push(`لا تختم الفيديو بدون سبب للتفاعل: تفاعل الضعيفة ${erR.b} بس مقابل ${erR.a} للناجحة. اختم بسؤال أو «احفظه لوقت الحاجة».`);
-  const noKw=bot.filter(v=>!KEYW.test(v.title+' '+v.desc)).length;if(noKw>=2)avoid.push(`لا تنشر بعنوان عام: ${noKw} من الفيديوهات الضعيفة ما فيها كلمات يبحث عنها جمهورك مثل «اكسل» أو «باور بي آي» أو «داشبورد».`);
-  if(tg.rb<tg.ra-1)avoid.push(`لا تقلل الهاشتاقات: الضعيفة فيها ${tg.b} هاشتاق تقريباً والناجحة ${tg.a}.`);
-  const cmR=g('نسبة اللي كمّلوا الفيديو');if(cmR&&cmR.ra&&cmR.rb<cmR.ra*.8)avoid.push(`الضعيفة بس ${cmR.b} كمّلوها مقابل ${cmR.a} للناجحة — لا تطوّل الوسط، وخلّ المعلومة المهمة قبل النهاية بشوي.`);
-  const wk=kw.filter(x=>x.m<C.m*.6).slice(-3);if(wk.length)avoid.push(`مواضيع ما جابت مشاهدات بالطريقة اللي قدمتها: ${wk.map(x=>'«'+x.w+'»').join('، ')} — لو بتعيدها غيّر الزاوية والهوك.`);
-  if(!avoid.length)avoid.push('ما فيه نمط ضعف واضح يتكرر — ركّز على قوة أول 3 ثواني.');
-  h+=`<div class="sec">وش يفرّق الناجحة عن الضعيفة؟</div><p class="sub">أعلى ${q} فيديو مشاهدات مقابل أقل ${q}</p><div class="grid g2">
-   <div class="card">${cmpTable(rows,'الناجحة','الضعيفة')}</div>
-   <div class="grid"><div class="card"><h3 style="color:#8fe3bd">✅ طوّر وكرّر هذا</h3><ul class="list">${dev.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>—</li>'}</ul></div>
-   <div class="card"><h3 style="color:#ffb0b0">⛔ تجنّب هذا</h3><ul class="list">${avoid.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></div></div>
-  <div class="sec">الكلمات والهاشتاقات</div><div class="grid g2">
-   <div class="card"><h3>كلمات العناوين اللي تجيب مشاهدات</h3><p class="hint">وسيط المشاهدات للفيديوهات اللي فيها الكلمة (تكررت مرتين على الأقل)</p>${kw.length?hrows(kw.slice(0,7).map(x=>({l:x.w,v:x.m,n:x.n})),fk):'<div class="empty">بيانات غير كافية</div>'}</div>
-   <div class="card"><h3>أداء الهاشتاقات</h3><p class="hint">وسيط المشاهدات حسب الهاشتاق</p>${tgs.length?hrows(tgs.slice(0,7).map(x=>({l:x.w,v:x.m,n:x.n})),fk):'<div class="empty">بيانات غير كافية</div>'}</div>
-   <div class="card"><h3>المدة المناسبة</h3><p class="hint">وسيط المشاهدات حسب مدة الفيديو</p>${C.dur.length?hrows(['15ث أو أقل','16-30ث','31-60ث','أكثر من دقيقة'].map(k=>C.dur.find(x=>x.k===k)).filter(Boolean).map(x=>({l:x.k,v:x.m,n:x.n})),fk):'<div class="empty">—</div>'}</div>
-   <div class="card"><h3>الهوك والإكمال</h3>${M.length?`<p class="hint">من ${M.length} فيديو أدخلت أرقامه</p>${hrows([{l:'بقوا بعد أول 3 ثواني (قوة الهوك)',v:avgP(M,v=>v.ret3)||0},{l:'شافوا متوسط الفيديو',v:avgP(M,v=>v.awp)||0},{l:'كمّلوا للآخر',v:avgP(M,v=>v.comp)||0}])}<p class="hint" style="margin-top:8px">${(()=>{const t=groupsCompare(M.filter(v=>v.views>=med(M.map(x=>x.views))),M.filter(v=>v.views<med(M.map(x=>x.views)))).find(r=>r.l==='بقوا بعد أول 3 ثواني');return t&&t.ra?`الفيديوهات الأعلى مشاهدة: ${t.a} بقوا بعد 3 ثواني، مقابل ${t.b} في الأقل.`:''})()}</p>`
-     :DB.biz?`<p style="font-size:14px;color:#d6d9e3;margin:6px 0">حساب الأعمال مربوط ✅ تيك توك يرسل هذي الأرقام بعد 24-48 ساعة من النشر، وتظهر هنا مع التحديث اليومي.</p>${DB.bizError?`<p class="hint">آخر خطأ: ${esc(DB.bizError)}</p>`:''}`
-     :`<p style="font-size:14px;color:#d6d9e3;margin:6px 0">وقت المشاهدة، ونسبة اللي كمّلوا، ومصادر المشاهدات تجي <b>تلقائياً</b> لما تربط <b>حساب الأعمال</b> (الخطوات في رسالة Claude). بعد الربط تتعبّى هنا لحالها كل يوم.</p>`}</div>
-  </div>
-  <div class="sec">كل الفيديوهات</div><div class="card"><input class="search" id="q" placeholder="ابحث في العناوين…" value="${esc(S.q)}"><div class="seg" id="sseg" style="margin-top:10px">${[['date','الأحدث'],['views','الأكثر مشاهدة'],['er','الأعلى تفاعلاً'],['low','الأضعف']].map(([k,l])=>`<button data-s="${k}" class="${S.sort===k?'on':''}">${l}</button>`).join('')}</div><div id="vlist"></div></div>`;
-  $('#page').innerHTML=h;drawList(V.length?V:DB.V,C);
+/* ================= TIKTOK: IDEAS ================= */
+function pTikTok(){const ideas=DB.ideas;const open=ideas.filter(i=>!i.done).slice().reverse(),done=ideas.filter(i=>i.done).slice().reverse();
+  const item=i=>{const u=safeUrl(i.link);return `<div class="idea ${i.done?'done':''}"><button class="ck ${i.done?'on':''}" data-done="${esc(i.id)}" aria-label="${i.done?'إرجاع':'تم التنفيذ'}">✓</button><div style="flex:1"><p>${esc(i.text)}</p><small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">فيديو المرجع ↗</a> · `:''}${i.done&&i.doneAt?'نُفذت '+bd(dl(i.doneAt)):i.created?'أُضيفت '+bd(dl(i.created)):''}</small></div><button class="x" data-del="${esc(i.id)}" aria-label="حذف">×</button></div>`};
+  $('#page').innerHTML=`<div class="panel"><div class="ph"><h2>أفكار المحتوى</h2><span class="sub">اكتبي الفكرة أول ما تجيك</span></div>
+   <form id="ideaF" style="display:grid;gap:10px"><textarea class="inp" id="iText" placeholder="الفكرة… مثلاً: قبل وبعد لداشبورد مبيعات" required></textarea><input class="inp" id="iLink" type="url" inputmode="url" placeholder="رابط فيديو تيك توك عجبك (اختياري)"><button class="btn" type="submit">إضافة الفكرة</button></form></div>
+   <div class="panel"><div class="ph"><h2>أفكار جديدة</h2><span class="sub n">${open.length}</span></div>${open.length?open.map(item).join(''):'<div class="empty">ما فيه أفكار — أضيفي أول فكرة فوق</div>'}</div>
+   <details class="fold"><summary>تم تنفيذها <small class="n">${done.length}</small></summary><div class="in">${done.length?done.map(item).join(''):'<div class="empty">لما تنفذين فكرة اضغطي ✓ وتنتقل هنا</div>'}</div></details>`;
+  $('#ideaF').onsubmit=async e=>{e.preventDefault();const t=$('#iText').value.trim();if(!t)return;const link=$('#iLink').value.trim();const it={id:uid(),text:t,link,created:TODAY,done:false};DB.ideas.push(it);render();await syncIdea({action:'idea_add',id:it.id,text:t,link})};
 }
-function drawList(V,C){const q=S.q.trim();let a=V.filter(v=>!q||(v.title+' '+v.desc).includes(q));
-  a.sort((x,y)=>S.sort==='views'?y.views-x.views:S.sort==='er'?y.er-x.er:S.sort==='low'?x.views-y.views:(y.date+y.time).localeCompare(x.date+x.time));
-  $('#vlist').innerHTML=a.slice(0,60).map(v=>vRow(v,C,false)).join('')||'<div class="empty">لا توجد فيديوهات</div>'}
+async function syncIdea(p){saveLocal();if(!API)return;try{const j=await apiCall(p);if(!j.ok)throw 0}catch(e){toast('ما انحفظت في الشيت — تأكدي من تحديث كود الشيت')}}
+function saveLocal(){try{const c=JSON.parse(ls.get('edaa_cache','{}'));c.ideas=DB.ideas;c.campaigns=DB.camps;ls.set('edaa_cache',JSON.stringify(c))}catch(e){}}
 
-/* ===== trends & recommendations content ===== */
-const HOOKS=[
- ['النتيجة أولاً','هذا الداشبورد كان ملف إكسل فوضوي قبل 10 دقايق…','تبدأ بالنتيجة النهائية على الشاشة ثم ترجع للبداية'],
- ['النتيجة أولاً','نفس التقرير: يدوي ياخذ ساعتين… بالباور بي آي دقيقتين','قسّم الشاشة نصين: قبل/بعد'],
- ['خطأ شائع','لو تكتب VLOOKUP كذا… تقاريرك فيها غلط وأنت ما تدري','اعرض الخطأ على الشاشة من أول ثانية'],
- ['خطأ شائع','لا تسوي داشبورد قبل ما تشوف هالغلطة','نبرة تحذير + نص كبير'],
- ['خطأ شائع','أغلب ملفات الإكسل اللي توصلنا فيها نفس المشكلة','من واقع شغلك مع العملاء'],
- ['توفير وقت','هالحركة بالإكسل بتوفر عليك ساعة كل يوم','وعد واضح بفايدة محددة'],
- ['توفير وقت','إذا شغلك فيه إكسل… احفظ هالفيديو','يرفع الحفظ مباشرة'],
- ['توفير وقت','3 اختصارات لو تعرفها تخلص شغلك قبل الكل','رقم صغير محدد'],
- ['سؤال','تدري ليش مديرك ما يقرأ تقريرك؟','سؤال يلمس ألم حقيقي'],
- ['سؤال','إكسل ولا باور بي آي؟ الجواب مو اللي تتوقعه','يفتح نقاش في التعليقات'],
- ['POV','POV: مديرك طلب التقرير بعد 5 دقايق','تمثيل الموقف ثم الحل'],
- ['POV','POV: أول يوم لك كمحلل بيانات','قريب من جمهور الطلاب والخريجين'],
- ['تحدي','عندك 3 ثواني… لقيت الخطأ في هالجدول؟','يرفع إعادة المشاهدة والتعليقات'],
- ['تحدي','خمّن: كم صف في هالملف؟ الجواب آخر الفيديو','يخلي المشاهد يكمّل للآخر'],
- ['قصة','عميل جانا بملف فيه 40 شيت… وهذا اللي صار','قصة حقيقية خلف الكواليس'],
- ['قصة','حللت بيانات متجر صغير… وطلع سبب الخسارة رقم واحد','فضول + نتيجة'],
- ['فضول','لو موسم الرياض شركة… كيف بيكون الداشبورد حقه؟','يربط بحدث محلي'],
- ['فضول','الفرق بين محلل مبتدئ ومحترف في 15 ثانية','مقارنة سريعة'],
-];
-const IDEAS=[
- {n:'قبل وبعد',why:'التحول البصري يشد من أول ثانية ويخلي الناس يكملون للنتيجة',hook:'هذا الداشبورد كان ملف إكسل فوضوي قبل 10 دقايق…',s:['0-2ث: الداشبورد النهائي يتحرك على الشاشة','2-5ث: قطع للملف الخام الفوضوي','5-20ث: 3 لقطات سريعة من التنظيف والبناء','20-25ث: الداشبورد كامل + «تبي واحد لشغلك؟»'],cta:'اكتب «داشبورد» في التعليقات',svc:'خدمة تصميم الداشبوردات'},
- {n:'سلسلة «خطأ شائع»',why:'سلسلة متكررة تخلي المتابع يرجع، والخطأ يثير الفضول',hook:'لو تكتب VLOOKUP كذا… تقاريرك فيها غلط',s:['0-3ث: الخطأ على الشاشة بلون أحمر','3-12ث: ليش هو غلط (مثال بسيط)','12-22ث: الطريقة الصح','22-25ث: «الجزء الجاي: خطأ أخطر»'],cta:'احفظ الفيديو + تابع للجزء الجاي',svc:'دورات/استشارات إكسل'},
- {n:'تحدي «لقيت الخطأ؟»',why:'يرفع التعليقات وإعادة المشاهدة — من أقوى إشارات الخوارزمية',hook:'عندك 3 ثواني… لقيت الخطأ؟',s:['0-3ث: جدول فيه خطأ مخفي + عداد','3-8ث: «اكتب جوابك قبل لا أكشفه»','8-15ث: الكشف والشرح','15-18ث: سؤال للتحدي الجاي'],cta:'اكتب جوابك بالتعليقات',svc:'يبني ثقة بخبرتك'},
- {n:'خلف الكواليس (Reali-TEA)',why:'ترند 2026 الرسمي من تيك توك: الناس تبي محتوى حقيقي بدون فلتر',hook:'العميل قال «الملف بسيط»… هذا الملف',s:['0-3ث: فتح الملف الفوضوي بردة فعل حقيقية','3-18ث: لقطات سريعة من يوم العمل','18-25ث: النتيجة + رأي العميل (بدون أسماء)'],cta:'«عندك ملف مثل هذا؟ راسلني»',svc:'كل خدماتك — يبيّن منهجية شغلك'},
- {n:'تحليل فضولي لبيانات عامة',why:'ترند Curiosity Detours: الناس تحب «ليش يصير كذا؟» بالأرقام',hook:'حللت بيانات … وطلعت النتيجة غير متوقعة',s:['0-3ث: السؤال الفضولي + رسم بياني','3-15ث: 2-3 أرقام بسيطة','15-22ث: التفسير','22-25ث: «وش تبيني أحلل المرة الجاية؟»'],cta:'اقترح موضوع بالتعليقات',svc:'يبيّن قيمة التحليل لأصحاب الأعمال'},
- {n:'POV معاناة الموظف',why:'موقف يعيشه جمهورك يومياً → مشاركة عالية',hook:'POV: مديرك طلب التقرير بعد 5 دقايق',s:['0-3ث: تمثيل الموقف','3-10ث: الطريقة القديمة (بطيئة)','10-20ث: الحل السريع','20-23ث: ردة فعل المدير'],cta:'منشن زميلك اللي يحتاجه',svc:'قوالب وتقارير جاهزة'},
- {n:'رد على تعليق',why:'ميزة الرد بفيديو تجيب تفاعل من نفس الجمهور وتبني مجتمع',hook:'سألوني: كم ياخذ تسوي داشبورد؟',s:['0-2ث: التعليق على الشاشة','2-20ث: جواب عملي مختصر','20-25ث: «اسألني أي شي ثاني»'],cta:'اسألني بالتعليقات',svc:'يفتح محادثات مع عملاء محتملين'},
- {n:'قالب مجاني (جذب عملاء)',why:'التعليق بكلمة يرفع التفاعل ويجيب لك عملاء بالرسايل',hook:'سويت لك قالب ميزانية 2027 مجاني',s:['0-3ث: القالب جاهز على الشاشة','3-15ث: وش يسوي (3 مزايا)','15-20ث: «اكتب قالب وأرسله لك»'],cta:'اكتب «قالب» بالتعليقات',svc:'يجمع عملاء محتملين'},
-];
-const ALGO=[
- ['كيف يقرر تيك توك ينشر فيديوك؟','لما تنشر، تيك توك يعرض الفيديو أول على مجموعة صغيرة (غالباً جزء من متابعينك وناس مهتمين بنفس المجال). إذا تفاعلوا معه زين، يوسّع ويعرضه على مجموعة أكبر، وهكذا. إذا وقف عند <b>200-500 مشاهدة</b> معناه إن الاختبار الأول ما نجح، وغالباً السبب إن الناس سحبوا بسرعة.'],
- ['وش أهم الإشارات؟','<b>الأقوى:</b> وقت المشاهدة، نسبة اللي كمّلوا الفيديو، إعادة المشاهدة، والمشاركة.<br><b>بعدها:</b> التعليقات، اللي تابعوك من الفيديو، والحفظ.<br><b>أقل:</b> اللايكات.<br>يعني فيديو 20 ثانية يكملونه أفضل من فيديو دقيقة يسحبون منه بالنص.'],
- ['ليش أول 3 ثواني أهم شي؟','وقت المشاهدة في أول ثواني هو أقوى إشارة. إذا ما عرف المشاهد خلال ثانيتين «وش بستفيد؟» بيسحب. ابدأ بالنتيجة أو المشكلة أو سؤال — لا سلام، لا مقدمة، لا «اليوم بشرح لكم».'],
- ['كيف يعرف تيك توك عن وش فيديوك؟','من الكلام المكتوب في الوصف، النص على الشاشة، الكلام المنطوق، الهاشتاقات والصوت. اكتب كلمات يبحث عنها جمهورك (اكسل، باور بي آي، داشبورد، تحليل بيانات) في أول الوصف وعلى الشاشة — تيك توك صار محرك بحث.'],
- ['هل الاستمرارية تفرق؟','إي. النشر المنتظم بنفس المجال يعلّم الخوارزمية مين جمهورك. الأفضل 4-5 فيديوهات بالأسبوع بنفس النوعية بدل 10 في أسبوع ثم توقف. وحافظ على تخصصك (بيانات، إكسل، باور بي آي) لا تشتت.'],
- ['أشياء تضرك','حذف الفيديوهات الضعيفة وإعادة نشرها، العلامات المائية من تطبيقات ثانية، الصوت الرديء، نص صغير ما ينقرى بالجوال، والفيديو الطويل بدون سبب.'],
-];
-const CHECK=['الهوك يبان كلام ونص على الشاشة من أول ثانيتين','أول جملة تقول وش بيستفيد المشاهد (بدون سلام أو مقدمة)','المدة مناسبة — كل ثانية فيها فايدة','نص كبير على الشاشة يقرى بالجوال','كلمة بحث في أول الوصف (اكسل، باور بي آي…)','3-5 هاشتاقات متخصصة','دعوة واضحة: احفظ / علّق / تابع للجزء الجاي','أنشر في أفضل وقت عندي (من صفحة النظرة العامة)','أرد على التعليقات أول ساعة بعد النشر'];
-const SEASON=[
- {n:'ملخص 2026 بالأرقام',d:'نهاية السنة: الناس تحب «سنتي بالأرقام». سوّ ملخص سنة حسابك أو مشروع (بدون أسماء) كداشبورد.',hook:'كل الناس سوّت ملخص سنتها بالصور… أنا سويته بداشبورد'},
- {n:'تقرير نهاية السنة للشركات',d:'الشركات الحين تقفل السنة وتسوي تقاريرها — أفضل وقت تعرض خدمتك.',hook:'تقرير نهاية السنة ياخذ منك أسبوع؟ خلني أوريك كيف يصير بيوم'},
- {n:'ميزانية 2027 بالإكسل',d:'قالب ميزانية شخصية أو لمشروع صغير — محتوى يُحفظ ويُشارك + يجمع عملاء.',hook:'قبل تبدأ 2027… سو هالجدول'},
- {n:'Reali-TEA (ترند تيك توك 2026)',d:'الناس تدور محتوى حقيقي وخلف الكواليس بدون تجميل. صوّر يوم شغلك الحقيقي على مشروع.',hook:'يوم كامل مع ملف إكسل فيه 40 شيت'},
- {n:'Curiosity Detours (ترند تيك توك 2026)',d:'الفضول هو العملة الجديدة: «ليش يصير كذا؟» وجاوب بالبيانات.',hook:'فيه سبب ليش الطلبات تزيد الخميس الساعة 9… والبيانات تقوله'},
-];
-const CC='https://ads.tiktok.com/business/creativecenter/inspiration/popular/';
-const WEEK_DATE='1-10 ديسمبر 2026';
-const WEEK=[
- {k:'صوت ترند',where:'عالمي',stage:'طالع',n:'Numbers — TEMPOREX',d:'صوت طالع ومرتبط بمقاطع «In this town…» اللي تنحكى بوجه جامد.',use:'«في هالمدينة الكل طالع يستانس… إلا أنا، أنظف ملف إكسل فيه 40 شيت» — بعدها لقطة النتيجة.',hook:'In this town… الكل طالع إلا أنا',url:'https://www.tiktok.com/music/Numbers-6732119861989738498'},
- {k:'فكرة ترند',where:'عالمي',stage:'',n:'«خلني أمسح العدسة» — Wipe the lens reveal',d:'لقطة مغبّشة (قبل)، تمسح العدسة بيدك، وتطلع النتيجة واضحة (بعد).',use:'الملف الخام مغبّش ← تمسح العدسة ← الداشبورد النهائي واضح. أقوى فكرة قبل/بعد لمجالك.',hook:'تقريرك الحين… وتقريرك بعد ما نشتغل عليه',url:'https://www.tiktok.com/@dreamthebarber'},
- {k:'صوت ترند',where:'عالمي',stage:'في القمة',n:'Can I Ride — SIDEPIECE & 95 South',d:'صوت سريع وحماسي في قمة انتشاره.',use:'مونتاج سريع لبناء داشبورد من الصفر (تسريع الشاشة) على الإيقاع.',hook:'داشبورد كامل في 15 ثانية',url:'https://www.tiktok.com/music/Can-I-Ride-7646573656474961936'},
- {k:'صوت ترند',where:'عالمي',stage:'طالع',n:'Coming Up Roses — Harry Styles',d:'صوت هادي وطالع، يناسب المقاطع الجميلة والتحول.',use:'لقطات هادية لتفاصيل الداشبورد (ألوان، فلاتر، أرقام تتحرك) مع نص: «كذا تبان أرقام شركتك».',hook:'كذا المفروض تبان أرقام شركتك',url:'https://www.tiktok.com/music/Coming-Up-Roses-7613798254214187009'},
- {k:'فكرة ترند',where:'عالمي',stage:'',n:'ميم ضغط نهاية السنة',d:'ميمز قصيرة عن ضغط آخر السنة على أصحاب المشاريع الصغيرة (قالب MemeCut في كاب كات).',use:'ميم: «الموظف في ديسمبر لما المدير يطلب تقرير السنة كاملة» ← الحل: داشبورد جاهز.',hook:'أنا في ديسمبر لما يطلبون تقرير السنة',url:'https://www.tiktok.com/@littlebuffalocreek'},
- {k:'فكرة ترند',where:'عالمي',stage:'',n:'استعراض بانر البروفايل الجديد',d:'صناع المحتوى يستعرضون البانر الجديد في بروفايلاتهم.',use:'سوّ بانر فيه خدماتك (تقارير، داشبوردات إكسل وباور بي آي) واستعرضه — يحول المشاهدين لعملاء.',hook:'سويت بانر جديد… شوفوا وش نقدر نسوي لكم',url:''},
-];
-
-function weekPlan(C){const days=C.day.length>=3?C.day.slice(0,4).map(x=>+x.k):[0,2,4,6];const bb=C.blk[0]?+C.blk[0].k:4;const out=[];let k=0;
-  for(let i=1;i<=7&&out.length<4;i++){const d=addD(TODAY,i);if(!days.includes(dowOf(d)))continue;const I=IDEAS[k%IDEAS.length];out.push({d,day:DAYS[dowOf(d)],time:BLOCKS[bb][0]+' '+BLOCKS[bb][1],idea:I});k++}return out}
-
-function pTrends(R){
-  const V=vidsIn(R.f,R.t),base=V.length>=6?V:DB.V,C=ctxOf(base),dg=diagnose();
-  const recs=[];
-  if(dg&&dg.c<=-.25)recs.push(`مشاهداتك نزلت ${Math.abs(dg.c*100).toFixed(0)}% مؤخراً. ركّز هالأسبوع على شي واحد: <b>أول 3 ثواني</b>. جرّب هوكات «النتيجة أولاً» و«خطأ شائع» من المكتبة تحت.`);
-  if(C.dur[0])recs.push(`أنجح مدة عندك <b>${esc(C.dur[0].k)}</b> (وسيط ${fk(C.dur[0].m)} مشاهدة).`);
-  if(C.blk[0])recs.push(`أفضل وقت تنشر فيه <b>${BLOCKS[+C.blk[0].k][0]} (${BLOCKS[+C.blk[0].k][1]})</b>${C.day[0]?' وأفضل يوم <b>'+DAYS[+C.day[0].k]+'</b>':''}.`);
-  const kw=words(base).sort((a,b)=>b.m-a.m);if(kw.length)recs.push(`مواضيع تستاهل تكررها بزاوية جديدة: ${kw.slice(0,4).map(x=>'<b>'+esc(x.w)+'</b>').join('، ')}.`);
-  const top=[...base].sort((a,b)=>b.views-a.views)[0];if(top)recs.push(`أنجح فيديو عندك «${esc(titleOf(top).slice(0,60))}» (${fk(top.views)} مشاهدة) — سوّ منه جزء ثاني أو نفس الفكرة بموضوع ثاني.`);
-  if(dg&&dg.ch.length)recs.push('أبرز تغيير صار في محتواك مؤخراً: <b>'+esc(dg.ch[0])+'</b>. جرّب ترجع لأسلوبك القديم في هالنقطة لمدة أسبوع وقارن.');
-  const plan=weekPlan(C);
-  let dec={};try{dec=JSON.parse(ls.get('edaa_dec','{}'))}catch(e){}
-  let ck={};try{ck=JSON.parse(ls.get('edaa_ck','{}'))}catch(e){}
-  let h=`<div class="sec">توصياتك من بياناتك</div><div class="card"><ul class="list why">${recs.map(r=>'<li>'+r+'</li>').join('')}</ul></div>
-  <div class="sec">خطتك للأسبوع الجاي</div><p class="sub">${plan.length} فيديوهات في أفضل أيامك ووقتك</p><div class="grid g2">${plan.map(p=>`<div class="card idea"><div class="hint" style="margin:0">${p.day} ${bd(dl(p.d))} · ${esc(p.time)}</div><h3>${esc(p.idea.n)}</h3><p><span class="lbl">الهوك: </span>«${esc(p.idea.hook)}»</p><p class="lbl">${esc(p.idea.s.join(' ← '))}</p><p><span class="lbl">الختام: </span>${esc(p.idea.cta)}</p></div>`).join('')}</div>
-  <div class="sec">كيف تشتغل خوارزمية تيك توك؟</div>${ALGO.map((a,i)=>`<details class="acc" ${i===0?'open':''}><summary>${a[0]}</summary><div>${a[1]}</div></details>`).join('')}
-  <div class="sec">قائمة قبل ما تنشر</div><p class="sub">علّم عليها قبل كل فيديو (تنحفظ في جوالك)</p><div class="card check">${CHECK.map((c,i)=>`<label><input type="checkbox" data-ck="${i}" ${ck[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}<button class="btn ghost" id="ckReset" style="margin-top:10px">تصفير للفيديو الجاي</button></div>
-  <div class="sec">مكتبة الهوكات لمجالك</div><p class="sub">انسخ وعدّل حسب الفيديو</p><div class="card">${HOOKS.map((x,i)=>`<div class="hook"><div><small>${esc(x[0])}</small><p>${esc(x[1])}</p><small>${esc(x[2])}</small></div><button class="cp" data-copy="${i}">نسخ</button></div>`).join('')}</div>
-  <div class="sec">أفكار تنزل اكسبلور — معدّلة لمشروعك</div><div class="grid g2">${IDEAS.map(I=>`<div class="card idea"><h3>${esc(I.n)}</h3><p class="lbl">${esc(I.why)}</p><p><span class="lbl">الهوك: </span>«${esc(I.hook)}»</p><ul class="list" style="font-size:13.5px;color:#d6d9e3">${I.s.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p><span class="lbl">الختام: </span>${esc(I.cta)} · <span class="lbl">يخدم: </span>${esc(I.svc)}</p></div>`).join('')}</div>
-  <div class="sec">🔥 ترند هالأسبوع — وكيف تستخدمه لإضاء</div><p class="sub">كل بطاقة مكتوب فيها: صوت ترند أو فكرة ترند، والرابط يوديك للفيديوهات اللي تستخدمه</p>
-  <div class="grid g2">${WEEK.map(x=>`<div class="card idea"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="pill ${x.k==='صوت ترند'?'y':'g'}">${x.k==='صوت ترند'?'🎵':'💡'} ${esc(x.k)}</span><span class="pill">${esc(x.where)}</span>${x.stage?`<span class="pill">${esc(x.stage)}</span>`:''}</div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p><span class="lbl">لإضاء: </span>${esc(x.use)}</p>${x.hook?`<p><span class="lbl">الهوك: </span>«${esc(x.hook)}»</p>`:''}${x.url?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center;margin-top:4px" target="_blank" rel="noopener" href="${esc(x.url)}">${x.k==='صوت ترند'?'▶️ شوف الفيديوهات اللي فيها الصوت':'▶️ شوف مثال'}</a>`:''}</div>`).join('')}</div>
-  <p class="hint" style="margin-top:8px">ترندات ${esc(WEEK_DATE)} · المصدر: تقارير ترندات تيك توك الأسبوعية وتقرير TikTok Next 2026</p>
-  <div class="sec">🎵 الأصوات الرائجة في السعودية اليوم</div><p class="sub">تتحدث تلقائياً كل يوم · اضغط على الصوت عشان تشوف الفيديوهات اللي تستخدمه</p>
-  <div class="card">${DB.sounds.length?DB.sounds.slice(0,15).map(x=>{const u=safeUrl(x.url);return `<div class="hook"><div><small>المركز ${x.pos} ${x.chg==='='?'· ثابت':x.chg==='NEW'?'· جديد 🆕':/^\+/.test(x.chg)?'· طالع ▲':'· نازل ▼'}</small><p>🎵 ${esc(x.name)}</p><small>صوت ترند في السعودية — استخدمه بصوت منخفض خلف كلامك</small></div>${u?`<a class="cp" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">الفيديوهات ↗</a>`:''}</div>`}).join('')+`<p class="hint" style="margin-top:8px">آخر رصد: ${esc(DB.sounds[0].date||'')}</p>`:`<div class="empty">تظهر هنا بعد أول تحديث يومي بالكود الجديد</div>`}
-   <div class="seg" style="margin-top:10px"><a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${CC}music/pc/en">مركز تيك توك الإبداعي: الأصوات</a><a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${CC}hashtag/pc/en">الهاشتاقات</a></div></div>
-  <div class="sec">أفكار موسمية لديسمبر</div>
-  <div class="grid g2">${SEASON.map(x=>`<div class="card idea"><span class="pill g">💡 فكرة ترند</span><h3 style="margin-top:6px">${esc(x.n)}</h3><p>${esc(x.d)}</p><p><span class="lbl">هوك: </span>«${esc(x.hook)}»</p></div>`).join('')}</div>
-  ${DB.trends.length?`<div class="sec">ترندات رصدتها (من الشيت)</div><div class="grid g2">${DB.trends.map(t=>{const d=dec[t.id]||t.decision||'';const u=safeUrl(t.url);return `<div class="card idea"><h3>${esc(t.name)}</h3><p class="lbl">${esc(t.tags||'')}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">فتح ↗</a>`:''}</p>${t.idea?`<p>${esc(t.idea)}</p>`:''}${t.hook?`<p><span class="lbl">الهوك: </span>«${esc(t.hook)}»</p>`:''}<div class="dec" data-t="${esc(t.id)}">${['استخدام','لاحقاً','تجاهل'].map(l=>`<button data-d="${l}" class="${d===l?'on':''}">${l}</button>`).join('')}</div></div>`}).join('')}</div>`:''}`;
-  $('#page').innerHTML=h;
-  document.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{ck[c.dataset.ck]=c.checked;ls.set('edaa_ck',JSON.stringify(ck))});
-  $('#ckReset').onclick=()=>{ls.set('edaa_ck','{}');render()};
-  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(HOOKS[+b.dataset.copy][1]);toast('تم النسخ')}catch(e){toast('ما قدرت أنسخ')}});
-  document.querySelectorAll('.dec button').forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.t;dec[id]=dec[id]===b.dataset.d?'':b.dataset.d;ls.set('edaa_dec',JSON.stringify(dec));if(API)apiCall({action:'decide',id,d:dec[id]}).then(j=>toast(j.ok?'انحفظ القرار في الشيت':'ما انحفظ في الشيت')).catch(()=>{});render()});
+/* ================= CAMPAIGNS ================= */
+const GOALS={followers:'زيادة المتابعين',sales:'مبيعات (سلة)',visits:'زيارات للمتجر/الموقع',awareness:'وعي وانتشار'};
+function campStats(c){const a=c.start,b=c.end||TODAY,e=b>TODAY?TODAY:b;let vs=DB.V.filter(v=>v.date>=a&&v.date<=e);
+  if(c.tag){const t=c.tag.toLowerCase().replace(/^#/,'');const tv=vs.filter(v=>(v.desc+' '+v.title).toLowerCase().includes(t));if(tv.length)vs=tv}
+  const f0=folAt(addD(a,-1)),f1=folAt(e);const fol=f0!=null&&f1!=null?f1-f0:null;
+  const before=stats(addD(a,-(dDiff(a,e)+1)),addD(a,-1));
+  const sl=(DB.salla.data||{})[c.id]||null;
+  return {vs,views:sum(vs,v=>v.views),likes:sum(vs,v=>v.likes),comments:sum(vs,v=>v.comments),shares:sum(vs,v=>v.shares),fol,avg:vs.length?sum(vs,v=>v.views)/vs.length:null,beforeAvg:before.avg,sl}}
+function pCamps(){const cs=DB.camps.slice().sort((x,y)=>(y.start||'').localeCompare(x.start||''));
+  $('#page').innerHTML=`<div class="panel"><div class="ph"><div><h2>الحملات التسويقية</h2><span class="sub">كل حملة تنقاس تلقائياً: تيك توك خلال تواريخها، وسلة بكود الخصم${DB.salla.connected?' · سلة مربوطة ✅':''}</span></div><button class="btn sm" id="newCamp">+ حملة جديدة</button></div>
+   ${cs.length?'':'<div class="empty">ما فيه حملات للحين. اضغطي «حملة جديدة».</div>'}</div>
+   ${cs.map(c=>{const st=campStats(c);const status=TODAY<c.start?['قادمة','bz-new']:(c.end&&TODAY>c.end)?['انتهت','bz-mid']:['جارية','bz-ok'];
+     const sl=st.sl,cp=sl&&sl.coupon,ord=cp?cp.orders:null,rev=cp?cp.revenue:null,bud=num(c.budget),target=num(c.target),vis=null;
+     const actual=c.goal==='followers'?st.fol:c.goal==='sales'?(ord!=null?ord:(sl?sl.store.orders:null)):st.views;
+     const left=c.end?dDiff(TODAY,c.end):null;
+     const k=[['فيديوهات الحملة',st.vs.length],['المشاهدات',st.views],['اللايكات',st.likes],['المتابعون الجدد',st.fol],['طلبات بكود الحملة',ord],['مبيعات بكود الحملة (ر.س)',rev],['كل طلبات المتجر',sl?sl.store.orders:null],['كل مبيعات المتجر (ر.س)',sl?sl.store.revenue:null],['العائد على الإنفاق',rev&&bud?(rev/bud).toFixed(1)+'×':null],['تكلفة المتابع (ر.س)',bud&&st.fol>0?(bud/st.fol).toFixed(2):null]].filter(x=>x[1]!=null&&x[1]!=='');
+     return `<div class="panel camp"><div class="ph"><div><h2>${esc(c.name)}</h2><span class="sub">${bd(dl(c.start))}${c.end?' – '+bd(dl(c.end)):''} · ${esc(GOALS[c.goal]||'')}${c.tag?' · '+esc(c.tag):''}</span></div><span class="st-tag badge ${status[1]}">${status[0]}${left!=null&&left>=0&&status[0]==='جارية'?' · باقي '+left+' يوم':''}</span></div>
+      ${target?`<div style="font-size:13px;color:var(--mut)">الهدف: <b class="n" style="color:var(--ink)">${fmt(actual)} / ${fmt(target)}</b></div><div class="prog"><i style="width:${Math.min(100,(actual||0)/target*100).toFixed(0)}%"></i></div>`:''}
+      <div class="kp">${k.map(([l,v])=>`<div class="mini"><span>${l}</span><b class="n">${typeof v==='number'?fmt(v):esc(v)}</b></div>`).join('')}</div>
+      ${sl&&sl.before?`<p class="note">مبيعات المتجر خلال الحملة <b class="n">${fmt(sl.store.revenue)}</b> ر.س مقابل <b class="n">${fmt(sl.before.revenue)}</b> في نفس المدة قبلها ${chgTxt(sl.store.revenue,sl.before.revenue)} · الطلبات <b class="n">${fmt(sl.store.orders)}</b> مقابل <b class="n">${fmt(sl.before.orders)}</b>.</p>`:DB.salla.connected?'':'<p class="note">طلبات ومبيعات سلة تطلع هنا تلقائياً بعد ربط سلة.</p>'}
+      ${st.avg!=null&&st.beforeAvg?`<p class="note">متوسط مشاهدات فيديوهات الحملة <b class="n">${fmt(st.avg)}</b> مقابل <b class="n">${fmt(st.beforeAvg)}</b> في نفس المدة قبل الحملة ${chgTxt(st.avg,st.beforeAvg)}.</p>`:''}
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" data-ce="${esc(c.id)}">تعديل</button><button class="btn sm ghost" data-cd="${esc(c.id)}">حذف</button></div></div>`}).join('')}
+   <details class="fold"><summary>كيف أقيس نجاح الحملة؟</summary><div class="in" style="font-size:14px;color:#d4d8df">
+    <ol style="padding-inline-start:18px;margin:0"><li>حددي <b>هدف واحد</b> ورقم مستهدف (مثلاً 200 متابع أو 30 طلب).</li><li>سوّي <b>كود خصم خاص بالحملة</b> في سلة واكتبيه في الحملة هنا — الداشبورد يجيب طلباته ومبيعاته من سلة لحاله.</li><li>حطي <b>هاشتاق خاص</b> بالحملة في وصف فيديوهاتها، والداشبورد يجمعها لحاله.</li><li>حطي رابط متجرك في البايو، وانشري الكود في فيديوهات الحملة.</li><li>بعد الحملة قارني بأسبوع قبلها — الداشبورد يحسبها لك.</li></ol></div></details>`;
+  $('#newCamp').onclick=()=>campForm({});
 }
+function campForm(c){const isNew=!c.id;
+  $('#mbox').innerHTML=`<h3>${isNew?'حملة جديدة':'تعديل الحملة'}</h3><form class="form" id="cf">
+   <label style="grid-column:1/-1">اسم الحملة<input class="inp" name="name" required value="${esc(c.name||'')}"></label>
+   <label>تاريخ البداية<input class="inp" type="date" name="start" required value="${esc(c.start||TODAY)}"></label>
+   <label>تاريخ النهاية<input class="inp" type="date" name="end" value="${esc(c.end||addD(TODAY,6))}"></label>
+   <label>الهدف<select class="inp" name="goal">${Object.entries(GOALS).map(([k,l])=>`<option value="${k}" ${c.goal===k?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label>الرقم المستهدف<input class="inp" name="target" inputmode="numeric" value="${esc(c.target||'')}"></label>
+   <label>الميزانية (ر.س)<input class="inp" name="budget" inputmode="decimal" value="${esc(c.budget||'')}"></label>
+   <label>هاشتاق الحملة (اختياري)<input class="inp" name="tag" placeholder="#حملة_إضاء" value="${esc(c.tag||'')}"></label>
+   <label>كود الخصم في سلة<input class="inp" name="coupon" value="${esc(c.coupon||'')}"></label>
+   <div style="grid-column:1/-1;color:var(--mut);font-size:12.5px">الطلبات والمبيعات تنسحب من سلة تلقائياً بكود الخصم — ما تحتاجين تدخلين شي.</div>
+   <div style="grid-column:1/-1;display:flex;gap:8px"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" id="cfx">إلغاء</button></div></form>`;
+  $('#modal').classList.add('on');$('#cfx').onclick=closeModal;
+  $('#cf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());d.id=c.id||uid();
+    const i=DB.camps.findIndex(x=>x.id===d.id);if(i>=0)DB.camps[i]=d;else DB.camps.push(d);closeModal();render();saveLocal();
+    if(API){try{const j=await apiCall({action:'camp_save',id:d.id,data:JSON.stringify(d)});if(!j.ok)throw 0;toast('انحفظت الحملة')}catch(er){toast('ما انحفظت في الشيت — تأكدي من تحديث كود الشيت')}}}}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-/* ================= VIDEO MODAL ================= */
-function openVideo(id){const v=DB.V.find(x=>x.id===id);if(!v)return;const C=ctxOf(DB.V),a=analyze(v,C),u=safeUrl(v.url);
-  const TYPES=['شرح دالة','نصيحة سريعة','قبل وبعد','خطأ شائع','مقارنة أدوات','خلف الكواليس','تحدي وسؤال','قصة عميل','ترند'],HK=['النتيجة أولاً','خطأ شائع','توفير وقت','سؤال','POV','تحدي','قصة','فضول'];
-  const f=(k,l,ph,unit)=>`<label>${l}<input name="${k}" inputmode="decimal" placeholder="${ph}" value="${v[k]?(unit==='%'?(v[k]*100).toFixed(1).replace(/\.0$/,''):v[k]):''}"></label>`;
-  $('#mbox').innerHTML=`<div class="mh">${thumb(v,true)}<div style="flex:1"><h2>${esc(titleOf(v))}</h2><div style="display:flex;gap:6px;flex-wrap:wrap">${vBadge(a.verdict)}${v.exp?`<span class="pill g">نزل اكسبلور${v.fyp>0?'':' (تقدير)'}</span>`:'<span class="pill">غالباً ما نزل اكسبلور</span>'}</div>
-   <div style="color:var(--mut);font-size:13px;margin-top:6px">${DAYS[v.dow]} ${bd(dl(v.date))} · ${bd(esc(v.time))} · ${bd((v.dur||'—')+' ثانية')} ${u?`· <a href="${esc(u)}" target="_blank" rel="noopener">فتح في تيك توك ↗</a>`:''}</div></div><button class="x" id="mx" aria-label="إغلاق">×</button></div>
-  <div class="mini">${[['المشاهدات',fmt(v.views)],['اللايكات',fmt(v.likes)],['التعليقات',fmt(v.comments)],['المشاركات',fmt(v.shares)],['الحفظ',v.saves?fmt(v.saves):'—'],['التفاعل',pc(v.er)],['متوسط المشاهدة',v.avgw?v.avgw.toFixed(1)+'ث':'—'],['كمّلوه',v.comp?pc(v.comp,0):'—'],['ما كمّلوه',v.comp?pc(1-v.comp,0):'—'],['بعد 3 ثواني',v.ret3?pc(v.ret3,0):'—'],['من For You',v.fyp?pc(v.fyp,0):'—'],['متابعون جدد',v.newf?fmt(v.newf):'—']].map(([l,x])=>`<div><span>${l}</span><b class="num">${esc(x)}</b></div>`).join('')}</div>
-  <div class="grid g2"><div class="card"><h3 style="color:#8fe3bd">✅ ليه نجح / وش فيه زين</h3><ul class="list">${a.P.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>ما فيه نقطة قوة واضحة مقارنة بمتوسطك</li>'}</ul></div>
-   <div class="card"><h3 style="color:#ffb0b0">⚠️ وش أضعفه</h3><ul class="list">${a.N.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>ما فيه ضعف واضح</li>'}</ul>${a.T.length?`<h3 style="margin-top:10px;color:var(--gold2)">💡 جرّب المرة الجاية</h3><ul class="list">${a.T.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`:''}</div></div>
-  ${v.ret3||v.comp?`<div class="card" style="margin-top:12px"><h3>وين فقد المشاهدين؟</h3><div class="fig s" id="c_ret"></div></div>`:''}
-  <div class="card" style="margin-top:12px">${DB.biz?'<p class="hint" style="margin:0 0 8px">✅ وقت المشاهدة والإكمال والمصادر تجي تلقائياً من حساب الأعمال.</p>':'<p class="hint" style="margin:0 0 8px">تجي تلقائياً بعد ربط حساب الأعمال.</p>'}<details><summary style="cursor:pointer;color:var(--gold2)">تعديل يدوي أو إضافة نوع المحتوى والهوك</summary><p class="hint">اختياري — تقدر تصنّف الفيديو هنا عشان تطلع مقارنة أنواع المحتوى والهوكات.</p>
-   <form class="form" id="vf">${f('avgw','متوسط وقت المشاهدة (ث)','مثال 6.5')}${f('comp','شاهد الفيديو كامل %','مثال 12','%')}${f('ret3','بقوا بعد 3 ثواني % (اختياري)','مثال 55','%')}${f('fyp','من For You %','مثال 70','%')}${f('saves','عدد الحفظ','')}${f('newf','متابعون جدد من الفيديو','')}
-    <label>نوع المحتوى<select name="type"><option value="">—</option>${TYPES.map(t=>`<option ${v.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
-    <label>نوع الهوك<select name="hook"><option value="">—</option>${HK.map(t=>`<option ${v.hook===t?'selected':''}>${t}</option>`).join('')}</select></label>
-    <label style="grid-column:1/-1">نص الهوك (أول جملة)<input name="hooktext" value="${esc(v.hooktext)}" placeholder="وش قلت بأول 3 ثواني؟"></label>
-    <button class="btn" type="submit" style="grid-column:1/-1">حفظ في الشيت</button></form></details></div>`;
-  $('#modal').classList.add('on');document.body.style.overflow='hidden';$('#mx').onclick=closeModal;
-  if(v.ret3||v.comp){const pts=v.curve||[{s:0,p:1},...(v.ret3?[{s:3,p:v.ret3}]:[]),...(v.comp&&v.dur?[{s:v.dur,p:v.comp}]:[])];
-    lines($('#c_ret'),{l:pts.map(p=>p.s+'ث'),s:[{c:G,v:pts.map(p=>p.p)}],yf:x=>pc(x,0),zero:true,tip:i=>`الثانية ${pts[i].s}: <b>${pc(pts[i].p,0)}</b> باقين`})}
-  $('#vf').onsubmit=async e=>{e.preventDefault();if(!API){toast('الداشبورد مو مربوط بالشيت');return}const fd=new FormData(e.target),p={action:'setvideo',id:v.id};fd.forEach((x,k)=>{if(String(x).trim()!=='')p[k]=String(x).trim()});
-    const b=e.target.querySelector('button');b.disabled=true;b.textContent='جاري الحفظ…';
-    try{const j=await apiCall(p);if(!j.ok)throw new Error(j.error||'');toast('انحفظ ✅');closeModal();await load(false)}catch(er){toast('ما انحفظ: '+(er.message||'تأكد من تحديث كود الشيت'))}b.disabled=false;b.textContent='حفظ في الشيت'};
-}
-function closeModal(){$('#modal').classList.remove('on');document.body.style.overflow='';hideTip()}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-
-/* ================= RENDER & EVENTS ================= */
+/* ================= RENDER ================= */
+const TITLES={home:'الرئيسية',tiktok:'تيك توك',linkedin:'لينكدإن',camps:'الحملات'};
 function render(){if(!DB)return;if(RO)RO.disconnect();RO=new ResizeObserver(es=>es.forEach(e=>e.target._d&&e.target._d()));
-  $('#filters').innerHTML=RANGES.map(([k,l])=>`<button class="chip ${S.range===k?'on':''}" data-r="${k}">${l}</button>`).join('');
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===S.page));
-  const R=rng(S.range);$('#scope').textContent=`${R.lab}: ${dl(R.f)}${R.f!==R.t?' – '+dl(R.t):''} · الأرقام لفيديوهات نزلت في هذي الفترة`;
-  ({overview:pOverview,videos:pVideos,trends:pTrends})[S.page](R)}
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.range=b.dataset.r;render()}});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===S.page));$('#ptitle').textContent=TITLES[S.page];
+  const yrs=[...new Set([...DB.V.map(v=>+v.date.slice(0,4)),+TODAY.slice(0,4)])].sort((a,b)=>b-a);$('#year').innerHTML=yrs.map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('');
+  $('#year').style.display=S.page==='home'?'':'none';
+  ({home:pHome,tiktok:pTikTok,linkedin:()=>{$('#page').innerHTML='<div class="soon"><b>لينكدإن</b>الصفحة جاهزة، وتنبنى لما تقولين لي وش تبين فيها.</div>'},camps:pCamps})[S.page]()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.page=b.dataset.p;try{history.replaceState(null,'','#'+S.page)}catch(er){}render();scrollTo(0,0)});
-$('#page').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){S.metric=m.dataset.m;render();return}
-  const hh=e.target.closest('[data-h]');if(hh){S.heat=hh.dataset.h;render();return}
-  const ss=e.target.closest('[data-s]');if(ss){S.sort=ss.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===ss));const R=rng(S.range),V=vidsIn(R.f,R.t);drawList(V.length?V:DB.V,ctxOf(V.length>=5?V:DB.V));return}
-  if(e.target.closest('a,button,input,select,label,summary'))return;const r=e.target.closest('[data-v]');if(r)openVideo(r.dataset.v)});
-$('#page').addEventListener('change',e=>{if(e.target.id==='gsel'){S.gran=e.target.value;render()}});
-$('#page').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const R=rng(S.range),V=vidsIn(R.f,R.t);drawList(V.length?V:DB.V,ctxOf(V.length>=5?V:DB.V))}});
+$('#year').addEventListener('change',e=>{S.year=+e.target.value;S.week=null;S.month=null;render()});
+$('#page').addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(!s)return;if(s.dataset.sel==='w')S.week=s.value;else S.month=s.value;render()});
+$('#page').addEventListener('toggle',e=>{if(e.target.id==='succ')S.succOpen=e.target.open},true);
+$('#page').addEventListener('click',async e=>{
+  const sc=e.target.closest('[data-sc]');if(sc){S.succScope=sc.dataset.sc;S.succOpen=true;render();return}
+  const sf=e.target.closest('[data-sf]');if(sf){S.succ=sf.dataset.sf;S.succOpen=true;render();return}
+  const dn=e.target.closest('[data-done]');if(dn){const it=DB.ideas.find(i=>i.id===dn.dataset.done);if(!it)return;it.done=!it.done;it.doneAt=it.done?TODAY:'';render();toast(it.done?'برافو! انتقلت لـ «تم تنفيذها» 🎉':'رجعت للأفكار الجديدة');await syncIdea({action:'idea_done',id:it.id,v:it.done?'1':'0'});return}
+  const dl_=e.target.closest('[data-del]');if(dl_){const id=dl_.dataset.del;DB.ideas=DB.ideas.filter(i=>i.id!==id);render();await syncIdea({action:'idea_del',id});return}
+  const ce=e.target.closest('[data-ce]');if(ce){campForm(DB.camps.find(c=>c.id===ce.dataset.ce)||{});return}
+  const cd=e.target.closest('[data-cd]');if(cd){const id=cd.dataset.cd;if(cd.dataset.sure!=='1'){cd.dataset.sure='1';cd.textContent='متأكدة؟ اضغطي مرة ثانية';return}DB.camps=DB.camps.filter(c=>c.id!==id);render();saveLocal();if(API)apiCall({action:'camp_del',id}).catch(()=>{});return}
+});
 
+/* ================= LOAD + AUTO REFRESH ================= */
+let lastSig='';
 async function load(say){
-  if(!API){$('#page').innerHTML='<div class="card empty">الداشبورد مو مربوط بالشيت. افتح ملف config.js في GitHub والصق رابط /exec.</div>';$('#upd').textContent='غير مربوط';return}
-  try{const j=await apiCall({});if(j.error==='unauthorized'){toast('كلمة المرور ما تطابق مفتاح الشيت — سجّل خروج وادخل من جديد');return}if(j.error)throw new Error(j.error);
-    DB=prep(j);ls.set('edaa_cache',JSON.stringify(j));
-    if(!say&&!load._auto&&DB.updated){const age=(Date.now()-new Date(DB.updated.replace(' ','T')+':00+03:00'))/36e5;if(age>6){load._auto=1;setTimeout(()=>$('#pullBtn').click(),400)}}$('#upd').textContent='آخر تحديث: '+(DB.updated?dl(DB.updated.slice(0,10))+' · '+DB.updated.slice(11,16):'—');render();if(say)toast('تم تحديث البيانات')}
-  catch(e){const c=ls.get('edaa_cache','');if(c&&!DB){DB=prep(JSON.parse(c));render();$('#upd').textContent='بدون اتصال · آخر نسخة محفوظة'}toast('تعذّر الاتصال بالشيت')}}
-$('#pullBtn').onclick=async()=>{const b=$('#pullBtn');if(b.classList.contains('spin'))return;b.classList.add('spin');b.querySelector('span').textContent='جاري السحب…';
-  try{if(API){const j=await apiCall({action:'refresh'});if(j.error)throw new Error(j.error)}await load(true)}catch(e){toast('تعذّر السحب من تيك توك: '+e.message);await load(false)}
-  b.classList.remove('spin');b.querySelector('span').textContent='تحديث'};
+  if(!API){$('#page').innerHTML='<div class="panel empty">الداشبورد مو مربوط بالشيت (config.js).</div>';$('#upd').textContent='غير مربوط';return}
+  try{const j=await apiCall({});if(j.error==='unauthorized'){toast('سجّلي خروج وادخلي من جديد');return}if(j.error)throw new Error(j.error);
+    const sig=(j.updated||'')+'|'+(j.videos||[]).length+'|'+JSON.stringify(j.ideas||[]).length+'|'+JSON.stringify(j.campaigns||[]).length;
+    ls.set('edaa_cache',JSON.stringify(j));$('#upd').innerHTML=j.updated?'محدّث '+bd(dl(j.updated.slice(0,10)))+' · '+bd(j.updated.slice(11,16)):'';
+    if(sig!==lastSig||!DB){lastSig=sig;const keepOpen=S.succOpen;DB=prep(j);S.succOpen=keepOpen;if(!$('#modal').classList.contains('on'))render()}
+    if(say)toast('تم التحديث')}
+  catch(e){if(!DB){const c=ls.get('edaa_cache','');if(c){DB=prep(JSON.parse(c));render();$('#upd').textContent='بدون اتصال · آخر نسخة'}}if(say)toast('تعذّر الاتصال بالشيت')}}
+setInterval(()=>{if(document.visibilityState==='visible'&&!document.body.classList.contains('locked'))load(false)},120000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!document.body.classList.contains('locked'))load(false)});
+$('#pullBtn').onclick=async()=>{const b=$('#pullBtn');if(b.classList.contains('spin'))return;b.classList.add('spin');try{if(API){const j=await apiCall({action:'refresh'});if(j.error)throw new Error(j.error)}await load(true)}catch(e){toast('تعذّر السحب من تيك توك');await load(false)}b.classList.remove('spin')};
 $('#outBtn').onclick=()=>{ls.del('edaa_auth');ls.del('edaa_k');ls.del('edaa_cache');location.reload()};
 
 /* ================= LOGIN ================= */
 const AUTH='ca6e7b1324c2a4f77e0c865ae3f56bca692663ba171d94c442cb61268a5f8e81';
 async function h256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function unlock(){document.body.classList.remove('locked');const l=$('#login');if(l)l.remove();const c=ls.get('edaa_cache','');if(c){try{DB=prep(JSON.parse(c));render();$('#upd').textContent='جاري التحديث…'}catch(e){}}load(false)}
+function unlock(){document.body.classList.remove('locked');const l=$('#login');if(l)l.remove();const c=ls.get('edaa_cache','');if(c){try{DB=prep(JSON.parse(c));render()}catch(e){}}load(false)}
 if(ls.get('edaa_auth','')===AUTH)unlock();
 if($('#lf'))$('#lf').addEventListener('submit',async e=>{e.preventDefault();const h=await h256($('#lu').value.trim().toLowerCase()+':'+$('#lp').value.trim());
   if(h===AUTH){ls.set('edaa_auth',AUTH);ls.set('edaa_k',$('#lp').value.trim());unlock()}else{$('#lerr').textContent='اسم المستخدم أو كلمة المرور غير صحيحة';$('#lp').value=''}});
