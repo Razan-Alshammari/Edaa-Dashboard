@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>إضاء | لوحة الأداء</title>
 <meta name="theme-color" content="#0f1d3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,7 +23,9 @@
 :root{color-scheme:light;--bg:#dde3ee;--s1:#ffffff;--s2:#f2f5fa;--line:#e3e8f1;--ink:#14213d;--mut:#5d6880;--dim:#8d97ab;
 --navy:#0f1d3a;--navy2:#16295a;--gold:#d4af6a;--gold2:#b8893d;--last:#8fa3c7;--up:#12a150;--down:#d92d20;--r:22px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:relative;width:100%}
+.fig{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--gold2)}
 .n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
@@ -31,9 +33,9 @@ a{color:var(--gold2)}
 .hdr{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 0 10px;box-shadow:0 6px 20px rgba(15,29,58,.25)}
 .hrow{display:flex;align-items:center;gap:10px}
 .hlogo{width:40px;height:40px;border-radius:12px;flex:none;object-fit:cover;border:1px solid rgba(212,175,106,.4)}
-.htt{line-height:1.25}.htt b{font-size:16px;display:block}.htt small{color:#9fb0d3;font-size:11.5px}
+.htt{line-height:1.25;min-width:0;overflow:hidden}.htt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.htt b{font-size:16px;display:block}.htt small{color:#9fb0d3;font-size:11.5px}
 .hact{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
-.years{display:flex;gap:4px}
+.years{display:flex;gap:4px;max-width:56vw;padding:2px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.years::-webkit-scrollbar{display:none}.yp{flex:none}
 .yp{border:1px solid rgba(255,255,255,.18);background:transparent;color:#9fb0d3;border-radius:20px;padding:4px 11px;font-size:12.5px;cursor:pointer;min-height:32px}
 .yp.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(212,175,106,.35)}
 .ib{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:none;color:#fff}
@@ -464,12 +466,15 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})
 const TITLES={home:'الرئيسية',tiktok:'تيك توك',linkedin:'لينكدإن',camps:'الحملات'};
 function render(){if(!DB)return;if(RO)RO.disconnect();RO=new ResizeObserver(es=>es.forEach(e=>e.target._d&&e.target._d()));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===S.page));$('#ptitle').textContent=TITLES[S.page];
-  const yrs=[...new Set([...DB.V.map(v=>+v.date.slice(0,4)),+TODAY.slice(0,4)])].sort((a,b)=>b-a);$('#year').innerHTML=yrs.slice(0,3).reverse().map(y=>`<button class="yp ${y===S.year?'on':''}" data-y="${y}">${y}</button>`).join('');
+  const cy0=+TODAY.slice(0,4),y0=Math.min(cy0,...DB.V.map(v=>+v.date.slice(0,4)),...DB.daily.map(d=>+d.date.slice(0,4)));const yrs=[];for(let y=y0;y<=cy0;y++)yrs.push(y);$('#year').innerHTML=yrs.map(y=>`<button class="yp ${y===S.year?'on':''}" data-y="${y}">${y}</button>`).join('');
   $('#year').style.display=S.page==='home'?'':'none';
   ({home:pHome,tiktok:pTikTok,linkedin:()=>{$('#page').innerHTML='<div class="soon"><b>لينكدإن</b>الصفحة جاهزة، وتنبنى لما تقولين لي وش تبين فيها.</div>'},camps:pCamps})[S.page]()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.page=b.dataset.p;try{history.replaceState(null,'','#'+S.page)}catch(er){}render();scrollTo(0,0)});
 $('#year').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;S.year=+b.dataset.y;const cy=+TODAY.slice(0,4);
   if(S.year>=cy){S.wOff=0;S.mOff=0}else{const end=S.year+'-12-31';S.wOff=Math.max(0,Math.round(dDiff(weekStart(end),weekStart(TODAY))/7));S.mOff=(cy-S.year)*12+(+TODAY.slice(5,7))-12}render()});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<300&&!e.target.closest('input,textarea,select'))e.preventDefault();lastTouch=n},{passive:false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!==TODAY)location.reload()});
 document.addEventListener('click',e=>{const k=e.target.closest('.nk');if(k){e.preventDefault();e.stopPropagation();k.textContent=k.textContent===k.dataset.f?k.dataset.s:k.dataset.f}},true);
 $('#page').addEventListener('toggle',e=>{if(e.target.id==='succ')S.succOpen=e.target.open;if(e.target.id==='hooks')S.hkOpen=e.target.open},true);
 $('#page').addEventListener('click',async e=>{
