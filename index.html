@@ -46,14 +46,14 @@ main{padding:14px 0 calc(92px + env(safe-area-inset-bottom))}
 /* blocks */
 .panel{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.ph h2{margin:0;font-size:17px;font-weight:600}.ph .sub{color:var(--dim);font-size:12.5px}
+.ph h2{margin:0;font-size:16px;font-weight:700;color:var(--navy)}.ph .sub{color:var(--dim);font-size:12.5px}
 .welcome{background:linear-gradient(135deg,#0f1d3a,#1d3260);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
 .welcome h1{margin:0 0 6px;font-size:21px;font-weight:600}.welcome p{margin:0;color:#e9edf6;font-size:15px}.welcome p::before{content:'✦ ';color:#e3bf74}
 .welcome small{display:block;color:#aab6cf;font-size:12px;margin-top:10px}
-.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden}
-.totals div{background:var(--s1);padding:14px 12px}
-.totals b{display:block;font-size:clamp(22px,5.5vw,30px);font-weight:600;line-height:1.15}
-.totals span{color:var(--mut);font-size:13px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.totals div{background:var(--s2);border-radius:12px;padding:10px 10px 9px;position:relative}.totals .ic{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8;display:block;margin-bottom:4px}
+.totals b{display:block;font-size:19px;font-weight:700;line-height:1.2;color:var(--navy)}
+.totals span{color:var(--mut);font-size:12px}
 .totals em{display:block;font-style:normal;color:var(--dim);font-size:11px;margin-top:2px}
 @media(min-width:820px){.totals{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -109,16 +109,29 @@ details.fold>.in{padding:0 16px 16px}
 .hours div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--dim)}
 .hours .bar{width:100%;height:80px;background:var(--s2);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}.hours .bar i{display:block;width:100%;background:var(--last);border-radius:5px}
 .hours .bar i.top{background:var(--gold)}
-.kc{background:var(--s2);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
-.kc span{color:var(--mut);font-size:13px}.kc b{font-size:24px;font-weight:700;line-height:1.25;color:var(--ink)}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:620px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kc{background:var(--s2);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:1px}.kc .kv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.kc small{font-size:11px;color:var(--dim)}
+.kc>span{color:var(--mut);font-size:12px}.kc b{font-size:18px;font-weight:700;line-height:1.3;color:var(--navy)}
 .kc .ls{font-size:12px;color:var(--dim)}
-.pill{align-self:flex-start;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;margin-top:4px}
+.pill{font-size:11px;font-weight:600;border-radius:20px;padding:1px 7px}
 .pill.up{background:#e7f6ee;color:#0f7a3e!important}.pill.down{background:#fdecea;color:#b42318!important}.pill.eq{background:#eef1f5;color:var(--mut)}
 .summary{background:var(--s2);border-radius:12px;padding:11px 13px;font-size:14.5px;margin-bottom:12px;line-height:1.7}
 .besttime{display:flex;gap:12px;flex-wrap:wrap}
 .bt{flex:1;min-width:140px;background:var(--s2);border-radius:14px;padding:14px;text-align:center}
 .bt b{display:block;font-size:24px;font-weight:700;color:var(--navy);line-height:1.2}.bt span{color:var(--mut);font-size:13px}
 .bt.main{background:#0f1d3a;color:#fff}.bt.main b{color:#e3bf74}.bt.main span{color:#c9d2e6}
+.nav{display:flex;align-items:center;gap:4px;background:var(--s2);border-radius:12px;padding:3px}
+.nav span{font-size:13.5px;font-weight:600;min-width:104px;text-align:center}
+.nb{width:34px;height:34px;border:0;border-radius:9px;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--navy);box-shadow:0 1px 2px rgba(20,33,61,.08)}
+.nb:disabled{opacity:.35;cursor:default}
+.range{color:var(--mut);font-size:12.5px;margin:-6px 0 10px}.lnk{background:none;border:0;color:var(--gold);font-size:12.5px;cursor:pointer;padding:0 4px;text-decoration:underline}
+.summary{font-size:14px}
+.chartbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px 4px;margin-top:12px}
+.ch-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.ch-h .legend{margin:0;font-weight:400}.legend i.dash{background:none;border-top:2px dashed var(--last);height:0;width:14px;border-radius:0;vertical-align:3px}
+.sub2{font-size:14px;font-weight:600;margin:14px 0 8px}.sub2 small{color:var(--dim);font-weight:400;font-size:12px;margin-inline-start:6px}
+.nk{cursor:pointer;border-bottom:1px dotted rgba(20,33,61,.25)}
+.fig{height:190px}
 /* forms */
 .inp,textarea.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:46px}
 textarea.inp{min-height:80px;resize:vertical}
@@ -192,7 +205,7 @@ const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 const MONAR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const WDAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-const C_THIS='#cfa85f',C_LAST='#5a6476';
+const C_THIS='#b8873b',C_LAST='#9aa3b2';
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -202,7 +215,8 @@ const dl=s=>(+s.slice(8))+' '+MONS[+s.slice(5,7)-1];
 const bd=x=>'<bdi>'+x+'</bdi>';
 const TODAY=iso(new Date());
 const fmt=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('en-US');
-const fk=n=>{if(n==null||isNaN(n))return'—';const a=Math.abs(n);const t=(x)=>x.toFixed(1).replace(/\.0$/,'');return a>=1e6?t(n/1e6)+'M':a>=1e3?t(n/1e3)+'K':String(Math.round(n))};
+const fk=n=>{if(n==null||isNaN(n))return'—';const a=Math.abs(n),sg=n<0?'-':'';const t=x=>(Math.floor(x*10)/10).toFixed(1).replace(/\.0$/,'');return a>=1e6?sg+t(a/1e6)+'M':a>=1e3?sg+t(a/1e3)+'K':sg+String(Math.round(a))};
+const nk=n=>n!=null&&!isNaN(n)&&Math.abs(n)>=1000?`<span class="nk" data-f="${Math.round(n).toLocaleString('en-US')}" data-s="${fk(n)}" title="اضغطي لعرض الرقم كامل">${fk(n)}</span>`:fk(n);
 const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const med=a=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
@@ -214,7 +228,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ================= DATA ================= */
 const API=(window.EDAA_API&&/^https:\/\/script\.google(usercontent)?\.com\//.test(window.EDAA_API))?window.EDAA_API:'';
 async function apiCall(params){const r=await fetch(API+'?'+new URLSearchParams(Object.assign({key:ls.get('edaa_k','')},params)).toString(),{cache:'no-store'});return r.json()}
-let DB=null,S={page:'home',year:+TODAY.slice(0,4),week:null,month:null,succ:'all',succScope:'month'};
+let DB=null,S={page:'home',year:+TODAY.slice(0,4),wOff:0,mOff:0,succ:'all',succScope:'month'};
 try{const h=location.hash.slice(1);if(['home','tiktok','linkedin','camps'].includes(h))S.page=h}catch(e){}
 function prep(R){
   const V=(R.videos||[]).filter(v=>v.id&&v.date).map(v=>({id:String(v.id),title:String(v.title||'').trim(),desc:String(v.desc||''),url:v.url,thumb:v.thumb,date:String(v.date).slice(0,10),time:String(v.time||'').slice(0,5),
@@ -265,8 +279,10 @@ function groupBars(el,o){reg(el,()=>{const W=el.clientWidth,H=el.clientHeight;if
 const TIPS=['كل فيديو تنشرينه خطوة، حتى اللي ما انتشر علّمك شي جديد.','النمو الحقيقي بطيء وثابت… والاستمرار هو اللي يفرق.','مشروعك يكبر بكل يوم تشتغلين عليه، حتى لو ما بان الحين.','الأرقام تتغير كل يوم، بس خبرتك تتراكم وما تروح.','فيديو واحد ممكن يغيّر كل شي — كمّلي.','لا تقارنين بدايتك بنص طريق غيرك.','اليوم الصعب ما يعني إن الطريق غلط.','أنتِ تبنين شي حقيقي يا رزان، والبنيان يحتاج وقت.','كل فيديو ضعيف درس مجاني للفيديو الجاي.','الجمهور الصح يجي مع الاستمرار، مو مع الصدفة.','خذي نفس، اشربي قهوتك، وابدئي بفيديو واحد بس.','التعب اللي اليوم هو الإنجاز اللي بكرة.','ما فيه حساب كبير بدأ كبير.','أنتِ أقرب للنجاح من ما تتخيلين.','المحتوى اللي يفيد الناس دايم يلقى طريقه.','ركّزي على اللي بيدك: فكرة واضحة وأول 3 ثواني قوية.','الشغف يبدأ المشروع، والانضباط يكمّله.','افتخري بكل خطوة، حتى الصغيرة منها.','اللي يستمر سنة، يشوف نتايج ما توقعها.','إضاء بدأت بفكرة… وأنتِ اللي خليتيها حقيقة.'];
 function welcome(){const h=new Date().getHours();const g=h<12?'صباح الخير':'مساء الخير';const t=TIPS[Math.floor((Date.now()/864e5))%TIPS.length];
   return `<div class="welcome"><h1>${g} يا رزان 👋</h1><p>${esc(t)}</p><small>${DB.updated?'آخر تحديث للبيانات: '+bd(dl(DB.updated.slice(0,10)))+' · '+bd(DB.updated.slice(11,16)):''}</small></div>`}
-function totals(){const T=DB.T;const it=[['المتابعون',T.followers],['اللايكات',T.likes],['الفيديوهات',T.videos],['التعليقات',T.comments],['المشاركات',T.shares],['مرات الحفظ',T.saves]];
-  return `<div class="panel"><div class="ph"><h2>إجمالي الحساب</h2><span class="sub">من بداية الحساب · ما يتأثر بالفلاتر</span></div><div class="totals">${it.map(([l,v])=>`<div><b class="n">${fk(v)}</b><span>${l}</span>${l==='مرات الحفظ'&&v==null?'<em>تظهر خلال ساعات من تحديث الكود</em>':''}</div>`).join('')}</div></div>`}
+function totals(){const T=DB.T;const it=[['المتابعون',T.followers,'users'],['اللايكات',T.likes,'heart'],['الفيديوهات',T.videos,'video'],['التعليقات',T.comments,'chat'],['المشاركات',T.shares,'share'],['الحفظ',T.saves,'save']];
+  const sv=DB.savesInfo;const savesNote=T.saves!=null?'':(!sv?'حدّثي كود الشيت عشان يطلع':sv.ok===0?'تيك توك منع قراءتها حالياً':'جاري التجميع');
+  return `<div class="panel"><div class="ph"><h2>إجمالي الحساب</h2></div><div class="totals">${it.map(([l,v,ic])=>`<div><svg class="ic" viewBox="0 0 24 24">${ICO[ic]}</svg><b class="n">${nk(v)}</b><span>${l}</span>${l==='الحفظ'&&savesNote?`<em>${savesNote}</em>`:''}</div>`).join('')}</div></div>`}
+const ICO={users:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',video:'<rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',share:'<path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
 function chgInfo(a,b){if(a==null||b==null)return null;const d=a-b;if(!d)return {cls:'eq',t:'بدون تغيير'};
   if(b<5)return {cls:d>0?'up':'down',t:(d>0?'▲ +':'▼ −')+fk(Math.abs(d))};
   if(d<0){const p=Math.max(1,Math.round(-d/b*100));return {cls:'down',t:'▼ '+p+'%'}}
@@ -274,31 +290,54 @@ function chgInfo(a,b){if(a==null||b==null)return null;const d=a-b;if(!d)return {
   return {cls:'up',t:'▲ '+Math.max(1,Math.round(d/b*100))+'%'}}
 function chgTxt(a,b){const c=chgInfo(a,b);return c?`<span class="pill ${c.cls}"><span class="n">${c.t}</span></span>`:''}
 function deltaTxt(a,b){return chgTxt(a,b)}
+function periodRange(kind,off){
+  if(kind==='w'){const a=addD(weekStart(TODAY),-7*off);return {a,b:addD(a,5)}}       // السبت → الخميس
+  const d=new Date(TODAY.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()-off);const k=iso(d).slice(0,7);return {a:k+'-01',b:mEnd(k),k}}
+function relLabel(kind,off){if(kind==='w')return off===0?'الأسبوع الحالي':off===1?'الأسبوع الماضي':off===2?'قبل أسبوعين':`قبل ${off} أسابيع`;
+  return off===0?'الشهر الحالي':off===1?'الشهر الماضي':off===2?'قبل شهرين':`قبل ${off} أشهر`}
 function periodBlock(kind){
-  const isW=kind==='w';const key=isW?S.week:S.month;
-  const a=isW?key:key+'-01',b=isW?addD(key,6):mEnd(key);
-  const pa=isW?addD(key,-7):prevMonth(key)+'-01',pb=isW?addD(key,-1):mEnd(prevMonth(key));
-  const A=stats(a,b),B=stats(pa,pb);
-  const opts=isW?weeksOfYear(S.year).map(w=>`<option value="${w}" ${w===key?'selected':''}>${wLabel(w)}${w===weekStart(TODAY)?' (الحالي)':''}</option>`).join('')
-                :monthsOfYear(S.year).map(k=>`<option value="${k}" ${k===key?'selected':''}>${MONAR[+k.slice(5)-1]} ${k.slice(0,4)}${k===TODAY.slice(0,7)?' (الحالي)':''}</option>`).join('');
-  const thisL=isW?'هالأسبوع':'هالشهر',lastL=isW?'الأسبوع الماضي':'الشهر الماضي';
-  const items=[['الفيديوهات','count'],['المشاهدات','views'],['متوسط المشاهدات للفيديو','avg'],['اللايكات','likes'],['التعليقات','comments'],['المشاركات','shares'],['الحفظ','saves']];
-  const fol=(folAt(b)!=null&&folAt(addD(a,-1))!=null)?folAt(b)-folAt(addD(a,-1)):null;
-  const cards=items.filter(([,k])=>!(k==='saves'&&A.saves==null&&B.saves==null)).map(([l,k])=>`<div class="kc"><span>${l}</span><b class="n">${fk(A[k])}</b><span class="ls">${lastL}: <span class="n">${fk(B[k])}</span></span>${chgTxt(A[k],B[k])}</div>`).join('')
-    +(fol!=null?`<div class="kc"><span>المتابعون الجدد</span><b class="n">${fol>=0?'+':''}${fk(fol)}</b><span class="ls">خلال ${isW?'الأسبوع':'الشهر'}</span></div>`:'');
-  // one-line summary
-  let sum='';
-  if(A.count){const c=chgInfo(A.avg,B.avg);sum=`${thisL} نزل <b class="n">${A.count}</b> ${A.count===1?'فيديو':'فيديوهات'} وجابت <b class="n">${fk(A.views)}</b> مشاهدة، بمتوسط <b class="n">${fk(A.avg)}</b> للفيديو`+(c&&B.count?` — ${c.cls==='up'?'<span class="up">أعلى</span>':c.cls==='down'?'<span class="down">أقل</span>':'نفس'} من ${lastL} (${fk(B.avg)}).`:'.')}
-  else sum=`ما نزل فيديو ${thisL} للحين.`;
+  const isW=kind==='w',off=isW?S.wOff:S.mOff;const P=periodRange(kind,off),Q=periodRange(kind,off+1);
+  const A=stats(P.a,P.b),B=stats(Q.a,Q.b);
+  const lastL=isW?(off===0?'الأسبوع الماضي':'الأسبوع اللي قبله'):(off===0?'الشهر الماضي':'الشهر اللي قبله');
+  const items=[['الفيديوهات','count'],['المشاهدات','views'],['متوسط المشاهدات','avg'],['اللايكات','likes'],['التعليقات','comments'],['المشاركات','shares'],['الحفظ','saves']];
+  const fol=(folAt(P.b)!=null&&folAt(addD(P.a,-1))!=null)?folAt(P.b)-folAt(addD(P.a,-1)):null;
+  const cards=items.filter(([,k])=>!(k==='saves'&&A.saves==null&&B.saves==null)).map(([l,k])=>`<div class="kc"><span>${l}</span><div class="kv"><b class="n">${nk(A[k])}</b>${chgTxt(A[k],B[k])}</div><small>${isW?'الماضي':'الماضي'}: <span class="n">${nk(B[k])}</span></small></div>`).join('')
+    +(fol!=null?`<div class="kc"><span>متابعون جدد</span><div class="kv"><b class="n">${fol>=0?'+':''}${nk(fol)}</b></div><small>خلال ${isW?'الأسبوع':'الشهر'}</small></div>`:'');
+  let sum='';const thisL=isW?(off===0?'هالأسبوع':'في هذا الأسبوع'):(off===0?'هالشهر':'في هذا الشهر');
+  if(A.count){const c=chgInfo(A.avg,B.avg);sum=`${thisL} نزل <b class="n">${A.count}</b> ${A.count===1?'فيديو':'فيديوهات'} وجابت <b class="n">${nk(A.views)}</b> مشاهدة، بمتوسط <b class="n">${nk(A.avg)}</b> للفيديو`+(c&&B.count?` — ${c.cls==='up'?'<span class="up">أعلى</span>':c.cls==='down'?'<span class="down">أقل</span>':'نفس'} من ${lastL} (<span class="n">${nk(B.avg)}</span>).`:'.')}
+  else sum=`ما نزل فيديو ${thisL}${off===0?' للحين':''}.`;
   const sorted=[...A.v].sort((x,y)=>y.views-x.views||y.likes-x.likes);const best=sorted[0],worst=sorted.length>1?sorted[sorted.length-1]:null;
-  const range=isW?`السبت ${bd(dl(a))} – الخميس ${bd(dl(addD(a,5)))}`:`${MONAR[+key.slice(5)-1]} ${key.slice(0,4)}`;
-  return `<div class="panel" id="p_${kind}"><div class="ph"><div><h2>${isW?'أداء الأسبوع':'أداء الشهر'}</h2><span class="sub">${range} · مقارنة مع ${lastL}</span></div><select class="sel" data-sel="${kind}" aria-label="اختيار الفترة">${opts}</select></div>
+  const range=isW?`السبت ${bd(dl(P.a))} – الخميس ${bd(dl(P.b))}`:`${MONAR[+P.k.slice(5)-1]} ${P.k.slice(0,4)} · ${bd(dl(P.a))} – ${bd(dl(P.b))}`;
+  return `<div class="panel" id="p_${kind}"><div class="ph"><h2>${isW?'الأداء الأسبوعي':'الأداء الشهري'}</h2>
+     <div class="nav"><button class="nb" data-nav="${kind}" data-d="1" aria-label="السابق">›</button><span>${relLabel(kind,off)}</span><button class="nb" data-nav="${kind}" data-d="-1" ${off===0?'disabled':''} aria-label="التالي">‹</button></div></div>
+   <div class="range">${range}${off>0?` <button class="lnk" data-nav0="${kind}">رجوع للحالي</button>`:''}</div>
    <div class="summary">${sum}</div>
-   <div class="minis">${cards}</div>
-   <div class="ph" style="margin:16px 0 8px"><h2 style="font-size:15px">أفضل وأقل فيديو</h2><span class="sub">حسب المشاهدات · اضغطي لفتح الفيديو</span></div>
+   <div class="kgrid">${cards}</div>
+   <div class="chartbox"><div class="ch-h"><span>تراكم المشاهدات</span><div class="legend"><span><i style="background:${C_THIS}"></i>${isW?'هالأسبوع':'هالشهر'}</span><span><i class="dash"></i>${lastL}</span></div></div><div class="fig" id="ch_${kind}"></div></div>
+   <div class="sub2">أفضل وأقل فيديو <small>حسب المشاهدات · اضغطي لفتح الفيديو</small></div>
    ${best?`<div class="vids">${vcard(best,'best','الأفضل')}${worst?vcard(worst,'worst','الأقل'):''}</div>`:`<div class="empty">ما نزل فيديو في هذي الفترة</div>`}
-   <p class="note">الأرقام لفيديوهات نزلت خلال الفترة (مشاهداتها ولايكاتها لين اليوم).</p></div>`;
+  </div>`;
 }
+function cumChart(kind){const isW=kind==='w',off=isW?S.wOff:S.mOff;const P=periodRange(kind,off),Q=periodRange(kind,off+1);
+  const n=isW?6:Math.max(dDiff(P.a,P.b),dDiff(Q.a,Q.b))+1;const L=[],A=[],B=[];let ca=0,cb=0;
+  for(let i=0;i<n;i++){const da=addD(P.a,i),db=addD(Q.a,i);L.push(isW?WDAYS[i]:String(i+1));
+    if(da<=P.b&&da<=TODAY){ca+=stats(da,da).views;A.push(ca)}else A.push(null);
+    if(db<=Q.b){cb+=stats(db,db).views;B.push(cb)}else B.push(null)}
+  lineCmp($('#ch_'+kind),{l:L,a:A,b:B,tip:i=>`<b>${isW?WDAYS[i]:'يوم '+(i+1)}</b><br>${isW?'هالأسبوع':'هالشهر'}: <b>${A[i]==null?'—':fmt(A[i])}</b><br>السابق: ${B[i]==null?'—':fmt(B[i])}`})}
+function lineCmp(el,o){reg(el,()=>{const W=el.clientWidth,H=el.clientHeight;if(W<60)return;const m={l:38,r:44,t:12,b:22},n=o.l.length;
+  const all=[...o.a,...o.b].filter(v=>v!=null);if(!all.some(v=>v>0)){el.innerHTML='<div class="empty">ما فيه مشاهدات في الفترتين</div>';return}
+  const mx=nice(Math.max(...all)*1.05),x=i=>m.l+(n<=1?0:i*(W-m.l-m.r)/(n-1)),y=v=>H-m.b-(H-m.t-m.b)*(v/mx);
+  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C_THIS}" stop-opacity=".22"/><stop offset="1" stop-color="${C_THIS}" stop-opacity="0"/></linearGradient></defs>`;
+  for(let i=0;i<=5;i++){const v=mx*i/5,yy=y(v);if(i%2&&H<220)continue;s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}"/><text class="ax" x="${m.l-6}" y="${yy+4}" text-anchor="end">${esc(fk(v))}</text>`}
+  const step=Math.ceil(n/Math.max(2,Math.floor((W-m.l-m.r)/34)));o.l.forEach((l,i)=>{if(i%step===0||i===n-1)s+=`<text class="ax" x="${x(i)}" y="${H-5}" text-anchor="middle">${esc(l)}</text>`});
+  const path=arr=>{let d='';arr.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)});return d};
+  const pa=path(o.a),pb=path(o.b);const lastA=o.a.reduce((k,v,i)=>v!=null?i:k,-1),lastB=o.b.reduce((k,v,i)=>v!=null?i:k,-1);
+  s+=`<path d="${pb}" fill="none" stroke="${C_LAST}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  if(lastA>=0)s+=`<path d="${pa}L${x(lastA)},${H-m.b}L${x(0)},${H-m.b}Z" fill="url(#g${el.id})"/><path d="${pa}" fill="none" stroke="${C_THIS}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(lastA)}" cy="${y(o.a[lastA])}" r="4" fill="${C_THIS}" stroke="#fff" stroke-width="2"/><text x="${x(lastA)+7}" y="${y(o.a[lastA])+4}" class="ax" style="fill:${C_THIS};font-weight:700;font-size:12px">${esc(fk(o.a[lastA]))}</text>`;
+  if(lastB>=0)s+=`<text x="${x(lastB)+7}" y="${y(o.b[lastB])+4}" class="ax" style="font-size:11.5px">${esc(fk(o.b[lastB]))}</text>`;
+  s+=`<line class="ch" y1="${m.t}" y2="${H-m.b}" stroke="#9aa3b2" opacity="0"/><rect class="hit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/></svg>`;
+  el.innerHTML=s;const ch=el.querySelector('.ch');el.querySelector('.hit').addEventListener('mousemove',ev=>{const bx=el.getBoundingClientRect();const i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-bx.left-m.l)/((W-m.l-m.r)/Math.max(1,n-1)))));ch.setAttribute('x1',x(i));ch.setAttribute('x2',x(i));ch.setAttribute('opacity',.5);showTip(o.tip(i),ev)});
+  el.querySelector('.hit').addEventListener('mouseleave',()=>{ch.setAttribute('opacity',0);hideTip()});})}
 function thumb(v){const u=safeUrl(v.thumb);return `<div class="th">${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="play">▶</span></div>`}
 const titleOf=v=>v.title||v.desc.replace(/#[^\s#]+/g,'').trim().slice(0,70)||v.desc.slice(0,70)||'فيديو';
 function vcard(v,cls,lbl){const u=safeUrl(v.url);return `<a class="vc" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}>${thumb(v)}<div class="vt"><span class="tag ${cls}">${lbl}</span><b>${esc(titleOf(v))}</b>
@@ -328,20 +367,19 @@ function hoursBlock(){
    ${DB.aud?'':'<p class="note">أوقات تواجد متابعينك الفعلية تطلع هنا لو ربطنا حساب الأعمال لاحقاً.</p>'}</div>`}
 const hourLbl=h=>{h=h%24;return h===0?'12ص':h<12?h+'ص':h===12?'12م':(h-12)+'م'};
 function successBlock(){
-  const isW=S.succScope==='week';const a=isW?S.week:S.month+'-01',b=isW?addD(S.week,6):mEnd(S.month);
+  const isW=S.succScope==='week';const R_=periodRange(isW?'w':'m',isW?S.wOff:S.mOff);const a=R_.a,b=R_.b;
   let vs=DB.V.filter(v=>v.date>=a&&v.date<=b);if(S.succScope==='year')vs=DB.V.filter(v=>v.date.slice(0,4)===String(S.year));
   const cnt=k=>vs.filter(v=>v.lvl===k).length;const list=(S.succ==='all'?vs:vs.filter(v=>v.lvl===S.succ)).slice().reverse();
   return `<details class="fold" id="succ" ${S.succOpen?'open':''}><summary>قياس نجاح الفيديوهات <small>${vs.length} فيديو · ${cnt('star')+cnt('ok')} ناجح</small></summary><div class="in">
    <div class="crit"><div><b>⭐ انتشر</b>مشاهداته 3 أضعاف معدلك أو أكثر من 10 آلاف</div><div><b>✅ ناجح</b>أعلى من معدلك بـ 30%، أو مساوي له مع تفاعل عالي</div><div><b>➖ عادي</b>قريب من معدلك</div><div><b>⚠️ أقل من المعتاد</b>أقل من 70% من معدلك</div></div>
    <p class="note" style="margin:-4px 0 10px">«معدلك» = وسيط مشاهدات آخر 20 فيديو قبله، عشان المقارنة تكون عادلة مع نمو الحساب. الفيديو اللي عمره أقل من يومين «جديد».</p>
-   <div class="chips">${[['week','الأسبوع المختار'],['month','الشهر المختار'],['year','السنة']].map(([k,l])=>`<button class="chip ${S.succScope===k?'on':''}" data-sc="${k}">${l}</button>`).join('')}</div>
+   <div class="chips">${[['week','الأسبوع المعروض'],['month','الشهر المعروض'],['year','السنة']].map(([k,l])=>`<button class="chip ${S.succScope===k?'on':''}" data-sc="${k}">${l}</button>`).join('')}</div>
    <div class="chips">${[['all','الكل',vs.length],['star','انتشر',cnt('star')],['ok','ناجح',cnt('ok')],['mid','عادي',cnt('mid')],['low','أقل',cnt('low')],['new','جديد',cnt('new')]].map(([k,l,c])=>`<button class="chip ${S.succ===k?'on':''}" data-sf="${k}">${l} <span class="n">${c}</span></button>`).join('')}</div>
    ${list.length?list.map(v=>{const u=safeUrl(v.url);return `<a class="row" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}>${thumb(v)}<div class="vt"><b>${esc(titleOf(v))}</b><div class="st">${bd(dl(v.date))} · <span>${v.lvl==='new'?'—':'×'+v.r.toFixed(1)+' من معدلك'}</span></div></div><span class="badge ${LVL[v.lvl][1]}">${LVL[v.lvl][0]}</span><div class="rv"><b>${fk(v.views)}</b>${fk(v.likes)} ♥</div></a>`}).join(''):'<div class="empty">ما فيه فيديوهات هنا</div>'}
   </div></details>`}
 function pHome(){
-  if(!S.week||!weeksOfYear(S.year).includes(S.week))S.week=weeksOfYear(S.year).includes(weekStart(TODAY))?weekStart(TODAY):weeksOfYear(S.year)[0];
-  if(!S.month||!monthsOfYear(S.year).includes(S.month))S.month=monthsOfYear(S.year).includes(TODAY.slice(0,7))?TODAY.slice(0,7):monthsOfYear(S.year)[0];
   $('#page').innerHTML=welcome()+totals()+periodBlock('w')+periodBlock('m')+hoursBlock()+successBlock();
+  cumChart('w');cumChart('m');
 }
 
 /* ================= TIKTOK: IDEAS ================= */
@@ -409,10 +447,13 @@ function render(){if(!DB)return;if(RO)RO.disconnect();RO=new ResizeObserver(es=>
   $('#year').style.display=S.page==='home'?'':'none';
   ({home:pHome,tiktok:pTikTok,linkedin:()=>{$('#page').innerHTML='<div class="soon"><b>لينكدإن</b>الصفحة جاهزة، وتنبنى لما تقولين لي وش تبين فيها.</div>'},camps:pCamps})[S.page]()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.page=b.dataset.p;try{history.replaceState(null,'','#'+S.page)}catch(er){}render();scrollTo(0,0)});
-$('#year').addEventListener('change',e=>{S.year=+e.target.value;S.week=null;S.month=null;render()});
-$('#page').addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(!s)return;if(s.dataset.sel==='w')S.week=s.value;else S.month=s.value;render()});
+$('#year').addEventListener('change',e=>{S.year=+e.target.value;const cy=+TODAY.slice(0,4);
+  if(S.year>=cy){S.wOff=0;S.mOff=0}else{const end=S.year+'-12-31';S.wOff=Math.max(0,Math.round(dDiff(weekStart(end),weekStart(TODAY))/7));S.mOff=(cy-S.year)*12+(+TODAY.slice(5,7))-12}render()});
+document.addEventListener('click',e=>{const k=e.target.closest('.nk');if(k){e.preventDefault();e.stopPropagation();k.textContent=k.textContent===k.dataset.f?k.dataset.s:k.dataset.f}},true);
 $('#page').addEventListener('toggle',e=>{if(e.target.id==='succ')S.succOpen=e.target.open},true);
 $('#page').addEventListener('click',async e=>{
+  const nv=e.target.closest('[data-nav]');if(nv){const k=nv.dataset.nav,d=+nv.dataset.d;if(k==='w')S.wOff=Math.max(0,S.wOff+d);else S.mOff=Math.max(0,S.mOff+d);render();document.getElementById('p_'+k).scrollIntoView({block:'start',behavior:'instant'});scrollBy(0,-70);return}
+  const n0=e.target.closest('[data-nav0]');if(n0){if(n0.dataset.nav0==='w')S.wOff=0;else S.mOff=0;render();return}
   const sc=e.target.closest('[data-sc]');if(sc){S.succScope=sc.dataset.sc;S.succOpen=true;render();return}
   const sf=e.target.closest('[data-sf]');if(sf){S.succ=sf.dataset.sf;S.succOpen=true;render();return}
   const dn=e.target.closest('[data-done]');if(dn){const it=DB.ideas.find(i=>i.id===dn.dataset.done);if(!it)return;it.done=!it.done;it.doneAt=it.done?TODAY:'';render();toast(it.done?'برافو! انتقلت لـ «تم تنفيذها» 🎉':'رجعت للأفكار الجديدة');await syncIdea({action:'idea_done',id:it.id,v:it.done?'1':'0'});return}
